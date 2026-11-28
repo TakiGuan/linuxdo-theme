@@ -2,6 +2,17 @@
 
 Checked on 2026-11-28 using the public, signed-out LINUX DO site through the existing local proxy. No account settings, posts, or replies were changed. Browser theme controls were exercised only in a temporary test context.
 
+## v1.2.1 V2EX reading typography and divider cleanup
+
+- Compared the styled public V2EX topic `/t/1260527` with LINUX DO `/t/topic/3208166`. The reference detail heading, ordinary post content, and replies all use `--vc-ink`, not the muted list-title color. Both pages rendered light-mode text as `#141413`. The reference reply separators and LINUX DO reply separators use `#e8e6dc`.
+- Removed the welcome-banner wrapper's bottom border. Topic-card and reply separators retain the reference's pale line color, while input/control borders retain their stronger color.
+- Fixed the detail-heading specificity so later site CSS cannot increase the reference's 24px desktop maximum to approximately 28px. Quoted text now uses `--vc-muted`, matching the reference blockquote rule.
+- Both installation formats now display the requested name, `Linux DO CLAUDE Theme`, while preserving the existing update URLs and namespace.
+- Default detail-page measurements confirmed 24px desktop and 18px narrow headings, 16px post content, 15px replies, and matching light/dark ink and muted colors. A 390px topic view had no page-level horizontal overflow.
+- Horizon also confirmed the 24px detail heading, muted quotes, pale card borders, and a computed welcome-divider width of 0px. The welcome banner remains hidden for signed-out users, so this checks its live CSS rather than the signed-in composition.
+- Rendered-font inspection of the styled V2EX page identified Noto Serif SC for Chinese prose and Noto Serif SC SemiBold for its heading. The earlier Claude.ai fallback chain omitted the `Noto Serif SC` family name. Version 1.2.1 now uses the exact fallback chains from the pinned V2EX CSS after replacing only Poppins/Lora with the official Anthropic faces.
+- Rechecking Horizon confirmed the same Noto Serif SC regular, semibold, and intentional bold glyphs as the reference, alongside Anthropic Serif for Latin prose. Both pages use 24px/1.28/600 for desktop reading headings, 16px/1.85/400 for main content, and 15px/1.7/400 for ordinary replies. UI text uses the separate V2EX UI fallback chain. This supersedes the all-sans-serif Chinese choice in v1.2.0.
+
 ## v1.2.0 softer hierarchy and Chinese typography
 
 - The 13 palette pairs still match the pinned reference. Topic cards now use `--vc-line` instead of Horizon's control-strength borders. Their contrast against the paper surface falls from 3.53:1 to 1.24:1 in light mode and from 3.93:1 to 1.36:1 in dark mode. Input and selector borders keep the stronger control color.
@@ -54,7 +65,7 @@ Checked on 2026-11-28 using the public, signed-out LINUX DO site through the exi
 - Signed-in composer, private messages, notifications, moderation, and other account-only screens were not exercised.
 - Mobile checks used Chromium viewport emulation, not physical mobile devices.
 - Category colors, site logos, avatars, images, and semantic warning/error colors retain their original meaning. Palette definitions match the reference, while typography and component mappings include the intentional changes recorded above. Discourse and V2EX layouts differ.
-- Chinese glyph rendering still depends on locally installed fonts. A common sans-serif fallback order cannot guarantee identical pixels across operating systems.
+- Chinese glyph rendering still depends on locally installed fonts. Matching the reference fallback order cannot guarantee identical pixels across operating systems.
 - The published edition includes GitHub update URLs. Extension-driven installation and update checks have not been exercised.
 
 ## Reference hashes

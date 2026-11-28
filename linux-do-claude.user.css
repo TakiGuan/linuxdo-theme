@@ -1,7 +1,7 @@
 /* ==UserStyle==
-@name         LINUX DO Claude Paper
+@name         Linux DO CLAUDE Theme
 @namespace    local.linux-do-claude-paper
-@version      1.2.0
+@version      1.2.1
 @description  Warm paper and terracotta theme, adapted from KIY7086/LINUX-DO-Theme.
 @author       Local adaptation, component styles by KIY7086
 @license      GPL-3.0
@@ -505,7 +505,7 @@
 --primary-very-low-rgb: 40, 38, 33;
 --header_primary-rgb: 250, 249, 245;
 --header_background-rgb: 30, 29, 26; } }
-/* V2EX palette, Claude Latin fonts, and local sans-serif Chinese fonts. */
+/* V2EX palette and Chinese fallbacks, with Claude Latin fonts. */
 /* Keep Discourse's own color-scheme and layout. */
 :root:root {
   --font-family: var(--vc-ui);
@@ -656,6 +656,7 @@ html .d-header { background: var(--vc-sheet); backdrop-filter: none; box-shadow:
 .sidebar-section-link-wrapper .sidebar-section-link.active .d-icon { color: var(--vc-clay); }
 .sidebar-section-link-wrapper .sidebar-section-link:hover { background: var(--vc-hover); }
 html .welcome-banner__title { color: var(--vc-muted); }
+html .welcome-banner__wrap { border-bottom: 0; }
 
 .topic-list { background: var(--vc-sheet); border-radius: 12px; }
 #list-area .topic-list .topic-list-item { border-color: var(--vc-line); box-shadow: none; }
@@ -670,19 +671,19 @@ html .welcome-banner__title { color: var(--vc-muted); }
 .topic-list .link-bottom-line { margin-top: 5px; }
 .discourse-tag.box { background: var(--vc-fill); color: var(--vc-muted); border-radius: 4px; }
 
-#topic-title h1 { color: var(--vc-ink); font: 600 clamp(18px, 1.85vw, 24px)/1.28 var(--vc-reading); text-wrap: balance; }
+html #topic-title h1 { color: var(--vc-ink); font: 600 clamp(18px, 1.85vw, 24px)/1.28 var(--vc-reading); text-wrap: balance; }
 .topic-body { border-top-color: var(--vc-line); }
 .topic-body .regular.contents { background: var(--vc-sheet); }
 .topic-meta-data .names .username a { color: var(--vc-ink); }
 .topic-body .cooked, .d-editor-preview {
-  font-family: var(--vc-reading); font-size: 15px; line-height: 1.7;
+  font-family: var(--vc-reading); font-size: 15px; font-weight: 400; line-height: 1.7;
   color: var(--vc-ink); overflow-wrap: break-word;
 }
 #post_1 .cooked, .d-editor-preview { font-size: 16px; line-height: 1.85; }
 .cooked :is(h1, h2, h3, h4) { font-family: var(--vc-reading); line-height: 1.5; }
 .cooked a { color: var(--vc-clay); text-decoration: underline; text-underline-offset: 0.17em; }
 .cooked a:hover { text-decoration: underline; }
-.cooked :is(blockquote, aside.quote .title) { background: var(--vc-fill); border-color: var(--vc-line); }
+.cooked :is(blockquote, aside.quote .title) { background: var(--vc-fill); border-color: var(--vc-line); color: var(--vc-muted); }
 .cooked :is(code, pre), .d-editor-input { font-family: var(--vc-mono); }
 .cooked pre { background: var(--vc-fill); border: 1px solid var(--vc-line); border-radius: 8px; }
 .cooked code { background-color: var(--vc-fill); }
@@ -730,9 +731,9 @@ html .alert.alert-info, html #banner { background: var(--vc-fill); color: var(--
 @font-face { font-family: anthropic-serif; src: url("https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/cc410af59-Dcb-9NUS.woff2") format("woff2"); font-weight: 300 800; font-style: italic; font-display: swap; font-feature-settings: "dlig" 0; }
 
 :root:root {
-  /* Prefer the same Chinese face in controls and prose, before system fallback. */
-  --vc-ui: "anthropic-sans", "Noto Sans CJK SC", "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
-  --vc-reading: "anthropic-serif", "Noto Sans CJK SC", "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  /* Match the pinned V2EX Chinese fallbacks while retaining Claude's Latin faces. */
+  --vc-ui: "anthropic-sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vc-reading: "anthropic-serif", Georgia, "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", SimSun, serif;
 }
 
 }
