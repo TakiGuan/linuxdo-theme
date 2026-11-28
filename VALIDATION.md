@@ -2,6 +2,15 @@
 
 Checked on 2026-11-28 using the public, signed-out LINUX DO site through the existing local proxy. No account settings, posts, or replies were changed. Browser theme controls were exercised only in a temporary test context.
 
+## v1.2.3 V2EX title hierarchy
+
+- The pinned V2EX CSS uses `--vc-ink` for `.item_title a:any-link` and `--vc-muted` for `.item_title a:visited`. The earlier blanket warm-gray list styling erased that distinction.
+- Removed the direct list-title color overrides and mapped Discourse's `--title-color` and `--title-color--read` to the corresponding reference tokens. Native row/link `visited` classes and signed-out browser `:visited` rules remain responsible for the read state. No click tracking or history storage was added.
+- Following the clarified screenshots, detail headings, sticky header titles, and the welcome heading use the reference's ink color. This supersedes v1.2.2's muted heading choice. Announcement emphasis remains warm gray.
+- Live Default and Horizon checks confirmed unread titles at `#141413` / `#faf9f5` and read titles at `#625e55` / `#b0aea5` in light/dark mode. Read-row and read-link classes were applied temporarily to the actual list DOM and then restored. This verifies the native CSS branches, not account read-state synchronization or browser-history persistence.
+- Horizon detail and sticky-header titles use the ink color in both schemes, while announcements retain muted text. The welcome heading's live DOM also resolves to ink in both schemes, but its container is hidden for signed-out users, so the signed-in welcome layout was not exercised.
+- Build, JavaScript syntax, shared-payload/palette/font checks, whitespace checks, and the targeted Impeccable source scan passed. Extension-driven updates were not exercised.
+
 ## v1.2.2 muted detail heading and banner emphasis
 
 - Topic detail headings now use warm gray, including the nested title link that Discourse otherwise colors with `--primary`. This intentionally softens the reference's ink-colored heading at the user's request.
