@@ -2,6 +2,43 @@
 
 Checked on 2026-11-28 using the public, signed-out LINUX DO site through the existing local proxy. No account settings, posts, or replies were changed. Browser theme controls were exercised only in a temporary test context.
 
+## v1.2.5 author names and reference color audit
+
+- The reported topic `/t/topic/3263332/4` is unavailable in the signed-out test context. Equivalent author components were inspected on public topic `/t/topic/3208166` and compared with the styled V2EX topic `/t/1260527` and pinned v1.6.0 CSS.
+- The prior author rule only matched `.username`. Discourse also renders author identities as `.full-name`, including users with only one visible name. Those links retained native gray or an important blue staff override. Both author-name variants now use ink, while ordinary user titles and dates remain muted. Staff and badge icons retain their semantic styling.
+- Removed the terracotta list-title hover override. The reference keeps unread titles in ink and visited titles muted. Inline code now inherits its surrounding text color, matching a temporary code sample rendered within the reference page's reply content, while code syntax highlighting remains untouched.
+- Increased neutral tag-rule specificity so later site CSS cannot replace the reference fill with the darker line token. Added the reference's hover fill and ink text. Topic-summary numeric metadata now uses muted text instead of a generic link color.
+- Live Horizon and Default topic checks confirmed the author-name, inline-code, tag, and statistic colors in both light and dark modes with the injected stylesheet before site CSS. Horizon's title hover retains ink for unread rows and muted text for the native `visited` class. Default tag hover resolves to ink over the reference hover fill.
+- Every loaded Horizon topic element kept its native computed font size with the stylesheet enabled and disabled in both schemes. Build, syntax, shared-payload/palette/font checks, whitespace checks, and the targeted Impeccable source scan passed. The reported private topic, account read-state synchronization, and extension-driven updates remain untested.
+
+### Element-by-element comparison
+
+Colors below describe the light palette. The existing token pairs supply the dark equivalents. This is a comparison of corresponding roles, not a claim of identical forum layouts or exhaustive account-screen coverage.
+
+| Element | V2EX reference | LINUX DO result |
+| --- | --- | --- |
+| Page and content surfaces | Canvas `#faf9f5`, sheet `#fffefa` | Same tokens |
+| Unread list title | Ink `#141413` | Same, including hover |
+| Read list title | Muted `#625e55` | Same, native Discourse read state |
+| Detail heading and prose | Ink | Same, native LINUX DO sizes |
+| Reply author identity | Ink | Fixed both ID and display-name variants, including staff text |
+| Opening-post author | Muted header metadata | Ink, following the requested consistent author identity treatment |
+| Dates and ordinary auxiliary labels | Muted | Same role mapping |
+| Topic-summary counts | Muted metadata | Fixed generic link-colored numbers |
+| Prose links and mentions | Clay `#973f28` | Same |
+| Inline code | Inherits surrounding text | Fixed former clay override |
+| Neutral tag | Muted on fill `#f3f0e8` | Fixed darker native background |
+| Neutral tag hover | Ink on hover fill `#eeeadf` | Same |
+| Reply separators | Line `#e8e6dc` | Same |
+| Quoted prose | Muted | Same text, lighter quote rail retained from the earlier divider request |
+| Selected navigation and primary actions | Clay and clay tint | Same role mapping, native navigation structure |
+| Forum-specific status | No direct equivalent | Category colors, staff/badge icons, decorated titles, topic-owner labels, reactions, and heat indicators retained |
+| Post toolbar | Native V2EX action text includes `#333333` | Discourse controls retain mapped muted/control tones and native state behavior |
+| Sticky-header tags | No direct equivalent | Compact text-only tags retained from the reused header component |
+| Typography | Poppins/Lora, reference sizes | Official Anthropic Latin faces, matching Chinese fallback chains, native LINUX DO sizes by request |
+
+Decorated user titles can use a gradient background with transparent text fill even when their computed `color` is muted. This was confirmed in both schemes and is an intentional retained site decoration, not proof that all visible title text is gray.
+
 ## v1.2.4 native font sizes and shorter name
 
 - Removed fixed list-title, detail-heading, post, reply, and editor-preview sizes. Font shorthands were split into family, weight, and line-height declarations so they no longer override the site's font size.

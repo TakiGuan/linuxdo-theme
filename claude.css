@@ -158,19 +158,21 @@ html .welcome-banner__wrap { border-bottom: 0; }
 #list-area .topic-list .topic-list-item { border-color: var(--vc-line); box-shadow: none; }
 .topic-list .topic-list-item:hover { background-color: var(--vc-canvas); }
 .topic-list .topic-list-item .main-link a.title { font-family: var(--vc-ui); font-weight: 400; line-height: 1.45; }
-.topic-list .topic-list-item .main-link a.title:hover { color: var(--vc-clay); }
 .topic-list :is(.posts, .views, .age) { font-variant-numeric: tabular-nums; }
 .topic-list :is(.topic-activity__username, .relative-date) { color: var(--vc-muted); }
 .topic-list :is(.badge-posts, .views) .number { color: var(--vc-muted); }
 .topic-list [class*="heatmap-"] .number { color: var(--vc-clay); }
 .topic-list .link-bottom-line { margin-top: 5px; }
-.discourse-tag.box { background: var(--vc-fill); color: var(--vc-muted); border-radius: 4px; }
+html .discourse-tag.box { background: var(--vc-fill); color: var(--vc-muted); border-radius: 4px; }
+html .discourse-tag.box:hover { background: var(--vc-hover); color: var(--vc-ink); }
 
 html #topic-title h1 { color: var(--vc-ink); font-family: var(--vc-reading); font-weight: 600; line-height: 1.28; text-wrap: balance; }
 html #topic-title h1 a { color: inherit; }
 .topic-body { border-top-color: var(--vc-line); }
 .topic-body .regular.contents { background: var(--vc-sheet); }
-.topic-meta-data .names .username a { color: var(--vc-ink); }
+/* The site applies !important group colors to author links. */
+.topic-meta-data .names :is(.username, .full-name) > a { color: var(--vc-ink) !important; }
+html .topic-map .topic-map__contents .topic-map__stats .number { color: var(--vc-muted); }
 .topic-body .cooked, .d-editor-preview {
   font-family: var(--vc-reading); font-weight: 400; line-height: 1.7;
   color: var(--vc-ink); overflow-wrap: break-word;
@@ -183,7 +185,7 @@ html #topic-title h1 a { color: inherit; }
 .cooked :is(code, pre), .d-editor-input { font-family: var(--vc-mono); }
 .cooked pre { background: var(--vc-fill); border: 1px solid var(--vc-line); border-radius: 8px; }
 .cooked code { background-color: var(--vc-fill); }
-.cooked :not(pre) > code { color: var(--vc-clay); }
+.cooked :not(pre) > code { color: inherit; }
 .cooked :is(th, td), .cooked aside.onebox { border-color: var(--vc-line); }
 .timeline-container .topic-timeline :is(.timeline-handle, .timeline-scrollarea) {
   border-color: var(--vc-clay);
