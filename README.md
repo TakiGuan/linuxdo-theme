@@ -29,7 +29,7 @@ Version 1.2.1 renames the extension entry to **Linux DO CLAUDE Theme**. Use the 
 - Light and dark palettes follow the site's actual `color-scheme`, including manual overrides of the operating-system preference.
 - v1.1.1 supports the Default and Horizon forum themes. Horizon's header icons, welcome heading, navigation states, page surfaces, and theme selector now use the same palette.
 - v1.2.0 uses pale topic-card borders, warm-gray topic titles and navigation, and neutral announcement surfaces. Terracotta remains on links, active states, and primary actions. Title text has 6.40:1 contrast in light mode and 7.58:1 in dark mode.
-- v1.2.1 removes Horizon's welcome-banner divider. Topic detail headings and ordinary post/reply text retain the reference's ink color, while quoted text uses warm gray. The detail heading keeps the reference's 24px maximum even when site styles load later.
+- Horizon's welcome-banner divider is removed. Since v1.2.2, topic detail headings, repeated sticky-header titles, and bold banner text also use warm gray. Ordinary post/reply text retains the reference's ink color, while quoted text uses warm gray. The detail heading keeps the reference's 24px maximum even when site styles load later.
 - Existing forum navigation, topic structure, editor, and category colors remain available.
 - All 13 light/dark palette pairs still match the v1.6.0 reference. The two forums have different HTML and components, so this is not a pixel-identical V2EX layout.
 - Since v1.1.0, Anthropic Sans is used for controls and the topic list, and Anthropic Serif for topic headings, posts, and replies. Normal and italic faces support weights 300-800. Code retains the reference's monospace stack.

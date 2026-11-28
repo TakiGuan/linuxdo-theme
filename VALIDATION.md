@@ -2,6 +2,15 @@
 
 Checked on 2026-11-28 using the public, signed-out LINUX DO site through the existing local proxy. No account settings, posts, or replies were changed. Browser theme controls were exercised only in a temporary test context.
 
+## v1.2.2 muted detail heading and banner emphasis
+
+- Topic detail headings now use warm gray, including the nested title link that Discourse otherwise colors with `--primary`. This intentionally softens the reference's ink-colored heading at the user's request.
+- Removed the explicit ink override on banner `strong` elements. They inherit the banner's warm gray and retain bold weight for emphasis.
+- The sticky header's repeated topic title also uses warm gray through Discourse's `--title-color--header` variable.
+- Live checks on Horizon and Default confirmed `#625e55` in light mode and `#b0aea5` in dark mode for the detail heading, its nested link, banner emphasis, and sticky topic title. The generated CSS was inserted before site stylesheets. The detail heading remains 24px/600 and banner emphasis remains 700.
+- Banner text contrast against the neutral fill is 5.67:1 in light mode and 6.80:1 in dark mode. Detail-heading contrast against the paper surface remains 6.40:1 and 7.58:1 respectively.
+- Build, JavaScript syntax, shared-payload/palette/font checks, whitespace checks, and the targeted Impeccable source scan passed. Extension-driven updates and signed-in screens were not exercised.
+
 ## v1.2.1 V2EX reading typography and divider cleanup
 
 - Compared the styled public V2EX topic `/t/1260527` with LINUX DO `/t/topic/3208166`. The reference detail heading, ordinary post content, and replies all use `--vc-ink`, not the muted list-title color. Both pages rendered light-mode text as `#141413`. The reference reply separators and LINUX DO reply separators use `#e8e6dc`.
