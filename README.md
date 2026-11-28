@@ -4,7 +4,7 @@ A warm-paper and terracotta theme for [LINUX DO](https://linux.do/), available f
 
 Choose one installation format. Do not enable both editions or the original KIY theme at the same time.
 
-## Stylus, recommended
+## Stylus, theme only
 
 1. Install [Stylus](https://github.com/openstyles/stylus).
 2. [Install LD Claude Theme for Stylus](https://raw.githubusercontent.com/TakiGuan/linuxdo-theme/main/linux-do-claude.user.css).
@@ -13,15 +13,28 @@ Choose one installation format. Do not enable both editions or the original KIY 
 
 If the browser shows source text, open the Stylus dashboard, create a style, choose **Import from Mozilla format**, paste the complete file, and save. This manual fallback needs no local-file permissions.
 
-## Tampermonkey alternative
+## Tampermonkey, theme and inline replies
 
 Install [Tampermonkey](https://www.tampermonkey.net/), then [install LD Claude Theme for Tampermonkey](https://raw.githubusercontent.com/TakiGuan/linuxdo-theme/main/linux-do-claude.user.js) and refresh LINUX DO. If the browser shows source text, create a new script and replace all template text with the complete file. Enable script execution if Tampermonkey prompts for browser permission.
 
-Only `GM_addStyle` is used. There are no polling loops, account-storage reads, or DOM replacements. The CSS loads official font files from `assets-proxy.anthropic.com`, using the browser's existing proxy and cache. If those requests fail or the site blocks remote fonts, text falls back to local fonts. Disable the style or script and refresh to restore the original appearance.
+The only userscript grant is `GM_addStyle`. Since v1.3.0, the script also adds inline reply controls and uses ordinary same-origin `fetch` with your existing site session. There are no polling loops, account-storage reads, or automatic posting requests. The CSS loads official font files from `assets-proxy.anthropic.com`, using the browser's existing proxy and cache. If those requests fail or the site blocks remote fonts, text falls back to local fonts. Disable the style or script and refresh to restore the original appearance.
 
 Both editions provide GitHub update URLs. Update checks and downloads follow the extension's own settings. If upgrading from the earlier local edition, disable any duplicate installation and keep only one copy enabled.
 
 Version 1.2.4 renames the extension entry to **LD Claude Theme**. Use the existing entry's update action when upgrading. If reinstalling creates a second entry under the new name, disable the old entry to avoid overlapping styles.
+
+## Inline replies in v1.3.0
+
+- Click the reply-count control below a post to expand its discussion in place. Nothing is fetched until expansion. Replies remain in the original chronological stream too.
+- Replies to replies expand separately. Indentation stops growing after two levels, with flatter nesting on narrow screens. Light/dark colors and reading fonts follow the existing theme.
+- Requests use Discourse's ordinary `/posts/{postId}/replies.json?after={postNumber}` endpoint. Pages contain up to 20 replies, with an explicit load-more control. The disabled experimental `/n/` APIs are not used.
+- Direct parentage comes from `reply_to_post_number`. Other results from the replies endpoint are labelled as references or related posts, rather than presented as confirmed direct replies.
+- Recent results are cached in memory. Reopening a discussion after one minute refreshes its first page. Navigation between topics discards the cache and cancels pending requests. Native reply-count changes update the toggle, while an open panel remains a snapshot until reopened.
+- Floor numbers and **前往原楼** open the original post. **回复** clicks that post's native reply button when it is already rendered. Otherwise it navigates to the original post, where you can use the site's reply control. Likes are displayed as counts only.
+- Loading failures offer retry, with a cooldown after rate limiting. **使用原生回复查看** restores the original reply-count control for that rendered post. The enhancement requires that native control to exist, and leaves already-open native reply panels alone.
+- Reply bodies allow ordinary text, links, images, quotes, code, tables, and details. Active embeds, scripts, forms, event handlers, and unsafe URLs are removed. Only HTTPS links and images are retained. HTTP, mailto, and other URL schemes should be opened from the original post. Site-specific rich widgets such as polls, interactive oneboxes, video embeds, and plugin actions should be viewed in the original post.
+
+The current implementation has local browser-fixture coverage. Live LINUX DO validation is still pending because the proxy connection failed during this feature's checks. See [VALIDATION.md](VALIDATION.md).
 
 ## Design and scope
 
@@ -44,7 +57,7 @@ Version 1.2.4 renames the extension entry to **LD Claude Theme**. Use the existi
 
 `vendor/kiy-components.css` contains the six component sources concatenated with source-path comments from upstream commit `811a879b78fc99cf556c4d03494ad55fb985e857`, with trailing whitespace removed. The GPL-3.0 license is included in `LICENSE`.
 
-`claude.css` maps the reference palette and typography roles onto Discourse. `typography.css` holds the official Latin font URLs and the V2EX reference's fallback chains. `build.mjs` preserves the reference's non-typography tokens, replaces the upstream watcher-dependent dark selectors with selectors for Discourse's native stylesheet media attributes, then emits both installation formats. V2EX page-specific CSS is not included.
+`claude.css` maps the reference palette and typography roles onto Discourse. `typography.css` holds the official Latin font URLs and the V2EX reference's fallback chains. `inline-replies.mjs` contains the userscript-only interaction, and `inline-replies.css` styles it. `build.mjs` preserves the reference's non-typography tokens, replaces the upstream watcher-dependent dark selectors with selectors for Discourse's native stylesheet media attributes, then emits both installation formats. V2EX page-specific CSS is not included.
 
 The original Poppins and Lora files in `vendor/fonts/` are retained as v1.0.0 reference assets under the SIL Open Font License, with their license notices alongside them. They are no longer loaded or embedded in the current build.
 
@@ -54,6 +67,18 @@ node --check linux-do-claude.user.js
 node check.mjs
 ```
 
-Node.js 18 or later is sufficient. No dependency installation is required. Commit both generated installation files after rebuilding.
+Node.js 18 or later is sufficient for building and static checks. No dependency installation is required for those steps. Commit both generated installation files after rebuilding.
+
+For interaction checks, use an installed Playwright with its clock API and Google Chrome:
+
+```powershell
+# Optional when Playwright is installed outside this checkout.
+$env:PLAYWRIGHT_MODULE = 'C:/path/to/node_modules/playwright'
+# Optional captures under the ignored .playwright-mcp directory.
+$env:REPLIES_SCREENSHOTS = '1'
+node test-replies.mjs
+```
+
+The browser tests intercept requests and use synthetic posts. They do not contact LINUX DO or exercise a signed-in account. Playwright is only a test dependency and is not bundled into the script.
 
 The checks cover the pinned selector structure, unchanged palette tokens, official font URLs, Chinese fallback order, shared CSS payload, and absence of remote CSS imports. See [VALIDATION.md](VALIDATION.md) for browser checks and their limits, and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for attribution.

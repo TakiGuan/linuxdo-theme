@@ -1,6 +1,19 @@
 # Validation
 
-Checked on 2026-11-28 using the public, signed-out LINUX DO site through the existing local proxy. No account settings, posts, or replies were changed. Browser theme controls were exercised only in a temporary test context.
+Theme checks before v1.3.0 used the public, signed-out LINUX DO site through the existing local proxy on 2026-11-28. The inline-reply feature has separate local-fixture evidence below. No account settings, posts, or replies were changed. Browser controls were exercised only in temporary test contexts.
+
+## v1.3.0 on-demand inline replies
+
+- Added a userscript-only discussion panel below each eligible post's toolbar. Original posts stay in chronological order. The Stylus edition remains theme-only, with matching shared CSS.
+- Used the standard Discourse replies endpoint and its 20-item `after` cursor. The current upstream post component and controller were inspected. Only explicit `reply_to_post_number` matches are treated as direct children. Quoted or related results keep an explicit relationship label.
+- `node test-replies.mjs` runs the generated installation script in Chrome against intercepted HTTPS routes and synthetic Discourse-style DOM. It covers lazy loading, keyboard activation, fold/reopen behavior, cache expiry, native count updates, nested expansion, ancestor-cycle suppression, cursor pagination, deduplication, and retry after a nonadvancing page.
+- The same tests cover malformed/cross-topic payloads, script/event/unsafe-link stripping, HTTP 401/403/404/429, rate-limit cooldown, request timeout, empty results, the native-view fallback, and native reply-button dispatch. No actual editor or post submission is exercised.
+- Lifecycle tests cover title-free topic URLs, SPA navigation with stale DOM, article reuse, and simulated back/forward-cache page events. These use browser events and a synthetic DOM, not Discourse's live Ember runtime or an actual browser-history cache restoration.
+- Captured the expanded panel at 1280px light/dark, 390px light, and 320px dark. Layout assertions also exercise deeper nesting, a long username, an unbroken word, code, and a wide table at 320px, 390px, and 1280px. No tested viewport has page-level horizontal overflow. Screenshots are local ignored artifacts in `.playwright-mcp/`.
+- Build, generated-script syntax, shared CSS/palette/font checks, and whitespace checks pass. Playwright and Chrome are test tools only, with no added userscript dependency or grant.
+- A live Chrome attempt through HTTP proxy `127.0.0.1:10808` failed with `net::ERR_EMPTY_RESPONSE` for `/t/topic/3208166`, after an earlier connection-reset attempt. No live nested-reply success is claimed. Current LINUX DO selectors, authenticated endpoint responses, Default/Horizon integration, native composer behavior, and installation through Tampermonkey still need live verification.
+
+The panel is a read-only copy of the post body, with links into native actions. It does not recreate interactive plugins, polls, media players, lightboxes, or every cooked-content extension. Those remain available at the original post. Open panels are snapshots, refreshed on reopening after a minute. A missing native reply-count control leaves the post untouched.
 
 ## v1.2.5 author names and reference color audit
 

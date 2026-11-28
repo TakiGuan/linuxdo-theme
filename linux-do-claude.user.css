@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         LD Claude Theme
 @namespace    local.linux-do-claude-paper
-@version      1.2.5
+@version      1.3.0
 @description  Warm paper and terracotta theme, adapted from KIY7086/LINUX-DO-Theme.
 @author       Local adaptation, component styles by KIY7086
 @license      GPL-3.0
@@ -718,6 +718,69 @@ html .alert.alert-info, html #banner { background: var(--vc-fill); color: var(--
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn .d-icon, .d-header .title, .d-header-icons .btn-flat,
   .topic-list tr td:first-of-type { transition: none !important; }
+}
+
+/* Inline discussion copies keep the native chronological post stream intact. */
+.ld-replies-replaced { display: none !important; }
+.ld-replies-toggle, .ld-replies-more, .ld-replies-native {
+  font: inherit; font-family: var(--vc-ui); cursor: pointer;
+  border: 0; border-radius: 4px; background: transparent; color: var(--vc-clay);
+}
+.ld-replies-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 6px 4px; min-height: 32px; }
+.ld-replies-toggle:hover, .ld-replies-more:hover, .ld-reply-link:hover { color: var(--vc-action-hover); }
+.ld-replies-toggle svg, .ld-replies-panel svg {
+  width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.65;
+  stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
+}
+.ld-replies-panel {
+  clear: both; margin: 12px 0 4px; padding: 0 16px; border-radius: 9px;
+  background: var(--vc-fill); color: var(--vc-ink); font-family: var(--vc-ui);
+}
+.ld-replies-panel[hidden], .ld-replies-panel [hidden] { display: none !important; }
+.ld-replies-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--vc-line); font-size: .8em; color: var(--vc-muted); }
+.ld-reply { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 15px 0 12px; }
+.ld-reply + .ld-reply { border-top: 1px solid var(--vc-line); }
+.ld-reply-avatar { width: 28px; height: 28px; display: grid; place-items: center; overflow: hidden; border-radius: 50%; background: var(--vc-line); color: var(--vc-muted); font-size: .8em; }
+.ld-reply-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.ld-reply-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: .85em; }
+.ld-reply-author { color: var(--vc-ink); font-weight: 600; overflow-wrap: anywhere; }
+.ld-reply-handle, .ld-reply-time, .ld-reply-context { color: var(--vc-muted); font-size: .85em; }
+.ld-reply-time { margin-left: auto; }
+.ld-reply-meta .ld-reply-floor { margin-left: auto; color: var(--vc-muted); }
+.ld-reply-time + .ld-reply-floor { margin-left: 0; }
+.ld-reply-floor svg { display: none; }
+.ld-reply-context { margin: 5px 0; font-size: .75em; }
+.ld-reply-cooked { margin: 6px 0 8px; font-family: var(--vc-reading); font-size: 1em; line-height: 1.8; overflow-wrap: anywhere; }
+.ld-reply-cooked > :first-child { margin-top: 0; }
+.ld-reply-cooked > :last-child { margin-bottom: 0; }
+.ld-reply-cooked img { max-width: 100%; height: auto; }
+.ld-reply-cooked img.emoji { width: 1.2em; height: 1.2em; vertical-align: middle; }
+.ld-reply-cooked pre { overflow: auto; max-width: 100%; white-space: pre; padding: 8px; background: var(--vc-sheet); }
+.ld-reply-cooked code { font-family: var(--vc-mono); }
+.ld-reply-cooked table { display: block; overflow: auto; max-width: 100%; }
+.ld-reply-cooked blockquote, .ld-reply-cooked aside.quote { margin: 8px 0; padding: 0 12px; border-left: 1px solid var(--vc-control); color: var(--vc-muted); }
+.ld-reply-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; font-size: .8em; color: var(--vc-muted); }
+.ld-reply-link, .ld-reply-likes { display: inline-flex; align-items: center; gap: 5px; color: var(--vc-muted); min-height: 30px; }
+.ld-reply-actions > .ld-reply-link:last-child { margin-left: auto; }
+.ld-replies-branch { padding: 0 0 0 12px; margin-top: 6px; border-radius: 0; border-left: 1px solid var(--vc-control); }
+.ld-replies-branch .ld-replies-heading { border-bottom: 0; padding: 6px 0 0; }
+.ld-replies-flat { padding-left: 0; border-left: 0; }
+.ld-replies-flat > .ld-replies-list > .ld-reply { grid-template-columns: minmax(0, 1fr); }
+.ld-replies-flat > .ld-replies-list > .ld-reply > .ld-reply-avatar { display: none; }
+.ld-replies-more { display: block; width: 100%; min-height: 42px; padding: 10px 4px; border-top: 1px solid var(--vc-line); font-size: .85em; }
+.ld-replies-more:disabled { color: var(--vc-muted); cursor: wait; }
+.ld-replies-status { font-size: .85em; line-height: 1.6; color: var(--vc-muted); }
+.ld-replies-status:not(:empty) { padding: 12px 0; }
+.ld-replies-native { display: block; margin-left: auto; padding: 8px 0 12px; font-size: .75em; color: var(--vc-muted); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  .ld-replies-panel { padding-inline: 10px; }
+  .ld-reply { grid-template-columns: 24px minmax(0, 1fr); gap: 8px; }
+  .ld-reply-avatar { width: 24px; height: 24px; }
+  .ld-reply-handle, .ld-reply-time { display: none; }
+  .ld-replies-branch { padding: 0; border-left: 0; }
+  .ld-replies-branch > .ld-replies-list > .ld-reply { grid-template-columns: minmax(0, 1fr); }
+  .ld-replies-branch > .ld-replies-list > .ld-reply > .ld-reply-avatar { display: none; }
+  .ld-replies-toggle, .ld-reply-actions .ld-reply-link, .ld-replies-more, .ld-replies-native { min-height: 44px; }
 }
 
 /* Latin font faces observed on https://claude.ai/login on 2026-11-28.

@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { installInlineReplies } from './inline-replies.mjs';
 
 const file = (name) => fileURLToPath(new URL(name, import.meta.url));
 const original = readFileSync(file('vendor/kiy-components.css'), 'utf8').replaceAll('\r\n', '\n');
-const overrides = readFileSync(file('claude.css'), 'utf8');
+const overrides = `${readFileSync(file('claude.css'), 'utf8')}\n${readFileSync(file('inline-replies.css'), 'utf8')}`;
 const typography = readFileSync(file('typography.css'), 'utf8');
 // Pinned upstream sources close top-level blocks at column zero.
 const darkBlocks = original.match(/^html\.scheme-dark \{[\s\S]*?^\}/gm);
@@ -42,7 +43,7 @@ for (const match of css.matchAll(/url\("(https?:[^"]+)"\)/g)) {
 const usercss = `/* ==UserStyle==
 @name         LD Claude Theme
 @namespace    local.linux-do-claude-paper
-@version      1.2.5
+@version      1.3.0
 @description  Warm paper and terracotta theme, adapted from KIY7086/LINUX-DO-Theme.
 @author       Local adaptation, component styles by KIY7086
 @license      GPL-3.0
@@ -58,8 +59,8 @@ ${css}
 const userscript = `// ==UserScript==
 // @name         LD Claude Theme
 // @namespace    local.linux-do-claude-paper
-// @version      1.2.5
-// @description  Warm paper and terracotta theme, adapted from KIY7086/LINUX-DO-Theme.
+// @version      1.3.0
+// @description  Warm paper theme with on-demand inline reply discussions for LINUX DO.
 // @author       Local adaptation, component styles by KIY7086
 // @license      GPL-3.0
 // @homepageURL  https://github.com/TakiGuan/linuxdo-theme
@@ -73,6 +74,12 @@ const userscript = `// ==UserScript==
 // ==/UserScript==
 
 GM_addStyle(${JSON.stringify(css)});
+
+(() => {
+  const start = ${installInlineReplies.toString()};
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
+})();
 `;
 writeFileSync(file('linux-do-claude.user.css'), usercss);
 writeFileSync(file('linux-do-claude.user.js'), userscript);

@@ -5,7 +5,17 @@ import { runInNewContext } from 'node:vm';
 const read = name => readFileSync(new URL(name, import.meta.url));
 const payloads = [];
 const script = read('linux-do-claude.user.js').toString();
-runInNewContext(script, { GM_addStyle: css => payloads.push(css) }, { timeout: 1000 });
+let initializers = 0;
+runInNewContext(script, {
+  GM_addStyle: css => payloads.push(css),
+  document: { readyState: 'loading', addEventListener: (event, start, options) => {
+    assert.equal(event, 'DOMContentLoaded');
+    assert.equal(typeof start, 'function');
+    assert.equal(options.once, true);
+    initializers++;
+  } },
+}, { timeout: 1000 });
+assert.equal(initializers, 1);
 assert.equal(payloads.length, 1);
 const css = payloads[0];
 const usercss = read('linux-do-claude.user.css').toString();
