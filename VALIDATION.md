@@ -2,6 +2,16 @@
 
 Checked on 2026-11-28 using the public, signed-out LINUX DO site through the existing local proxy. No account settings, posts, or replies were changed. Browser theme controls were exercised only in a temporary test context.
 
+## v1.1.1 Horizon compatibility
+
+- Reproduced the reported mismatch by selecting Horizon (theme ID `-2`) with v1.1.0. Its served palette CSS declares literal accent-derived colors with `!important`, overriding ordinary custom-property mappings.
+- The fix maps those palette variables with matching importance and higher specificity. It also keeps the header on the paper surface. No theme detection, DOM mutation, or polling was added.
+- With the generated CSS before the site's stylesheets, Horizon light mode produced canvas `#faf9f5`, header/content `#fffefa`, header icons `#625e55`, welcome heading and active/hover navigation `#973f28`, and selected theme-menu background `#f7e7dd`.
+- Horizon dark mode produced canvas `#141413`, header/content `#1e1d1a`, header icons `#b0aea5`, welcome heading and active navigation `#f0a88e`, and selected surface `#3a2820`.
+- Tested Auto light/dark and manual Light/Dark against the opposite system preference, expanded/collapsed sidebar, and a full reload. Desktop 1440px and narrow 390px/320px views had no page-level horizontal overflow. Narrow Horizon views retain the native single content-surface background and navigation dropdown.
+- Default light/dark colors and the Anthropic font stack were checked as a regression control. Build, syntax, shared-payload/font/palette checks, and `git diff --check` passed.
+- The signed-out site hides the welcome banner. Its real DOM element and computed title color were checked, but its signed-in layout and search interaction were not exercised. MOYU and account-only screens remain untested.
+
 ## v1.1.0 typography update
 
 - Replaced Poppins/Lora with the four normal/italic Anthropic Sans and Anthropic Serif faces served by the public Claude.ai page. No proprietary font binaries are bundled.

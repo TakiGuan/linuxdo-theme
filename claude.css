@@ -26,7 +26,7 @@
   --secondary-high: var(--vc-fill);
   --secondary-very-high: var(--vc-fill);
   --tertiary: var(--vc-clay);
-  --tertiary-hover: var(--vc-action-hover);
+  --tertiary-hover: var(--vc-action-hover) !important;
   --tertiary-low: var(--vc-clay-tint);
   --tertiary-very-low: var(--vc-clay-tint);
   --tertiary-25: var(--vc-clay-tint);
@@ -57,24 +57,24 @@
   --heat-low: var(--vc-clay);
   --heat-medium: var(--vc-clay);
   --heat-high: var(--vc-clay);
-  --d-selected: var(--vc-clay-tint);
+  --d-selected: var(--vc-clay-tint) !important;
   --d-selected-hover: var(--vc-hover);
-  --d-hover: var(--vc-hover);
-  --d-nav-color--active: var(--vc-clay);
+  --d-hover: var(--vc-hover) !important;
+  --d-nav-color--active: var(--vc-clay) !important;
   --d-nav-bg-color--active: transparent;
   --d-nav-underline-color: var(--vc-clay);
-  --d-sidebar-border-color: var(--vc-line);
+  --d-sidebar-border-color: var(--vc-line) !important;
   --d-sidebar-background: var(--vc-canvas);
   --d-sidebar-footer-fade: var(--vc-canvas);
   --d-sidebar-highlight-background: var(--vc-clay-tint);
-  --d-sidebar-highlight-color: var(--vc-clay);
-  --d-sidebar-link-color: var(--vc-muted);
+  --d-sidebar-highlight-color: var(--vc-clay) !important;
+  --d-sidebar-link-color: var(--vc-muted) !important;
   --topic-timeline-border-color: var(--vc-line);
   --topic-timeline-handle-color: var(--vc-clay);
   --header_background: var(--vc-sheet);
   --header_primary: var(--vc-ink);
-  --header_primary-low-mid: var(--vc-muted);
-  --header_primary-medium: var(--vc-muted);
+  --header_primary-low-mid: var(--vc-muted) !important;
+  --header_primary-medium: var(--vc-muted) !important;
   --header_primary-high: var(--vc-muted);
   --header_primary-very-high: var(--vc-ink);
   --input-bg: var(--vc-sheet);
@@ -83,6 +83,21 @@
   --d-input-bg-color: var(--vc-sheet);
   --d-input-text-color: var(--vc-ink);
   --d-input-border: 1px solid var(--vc-control);
+
+  /* Horizon compiles literal colors into !important palette variables. */
+  --accent-color: var(--vc-action) !important;
+  --accent-text-color: var(--vc-on-action);
+  --background-color: var(--vc-canvas) !important;
+  --d-content-background: var(--vc-sheet) !important;
+  --search-color: var(--vc-clay) !important;
+  --link-color: var(--vc-clay) !important;
+  --link-color-hover: var(--vc-action-hover) !important;
+  --d-nav-color--hover: var(--vc-clay) !important;
+  --d-sidebar-active-color: var(--vc-clay) !important;
+  --d-sidebar-suffix-color: var(--vc-muted) !important;
+  --d-sidebar-active-prefix-background: var(--vc-clay-tint) !important;
+  --d-sidebar-highlight-prefix-background: var(--vc-clay-tint) !important;
+  --button-box-shadow: var(--vc-line) !important;
 
   /* Map the reused KIY components onto the same light/dark palette. */
   --ld-70: var(--vc-clay);
@@ -115,7 +130,7 @@ body { background: var(--vc-canvas); color: var(--vc-ink); font-family: var(--vc
 :is(input, textarea) { caret-color: var(--vc-clay); }
 
 /* The reference uses paper surfaces instead of translucent chrome. */
-html .d-header { backdrop-filter: none; box-shadow: none; border-color: var(--vc-line); }
+html .d-header { background: var(--vc-sheet); backdrop-filter: none; box-shadow: none; border-color: var(--vc-line); }
 /* Keep native SVGs instead of the upstream theme's optional icon masks. */
 .d-header-icons .ai-bot-button .d-icon.d-icon-robot,
 .topic-list .d-icon.d-icon-far-square {

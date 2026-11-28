@@ -25,6 +25,7 @@ Both editions provide GitHub update URLs. Update checks and downloads follow the
 
 - Warm paper `#faf9f5`, dark ink `#141413`, and terracotta actions.
 - Light and dark palettes follow the site's actual `color-scheme`, including manual overrides of the operating-system preference.
+- v1.1.1 supports the Default and Horizon forum themes. Horizon's header icons, welcome heading, navigation states, page surfaces, and theme selector now use the same palette.
 - Existing forum navigation, topic structure, editor, and category colors remain available.
 - All 13 light/dark palette pairs still match the v1.6.0 reference. The two forums have different HTML and components, so this is not a pixel-identical V2EX layout.
 - Since v1.1.0, Anthropic Sans is used for controls and the topic list, and Anthropic Serif for topic headings, posts, and replies. Normal and italic faces support weights 300-800. Code retains the reference's monospace stack.
