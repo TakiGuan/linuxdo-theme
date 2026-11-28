@@ -11,7 +11,8 @@ const darkBlocks = original.match(/^html\.scheme-dark \{[\s\S]*?^\}/gm);
 assert.equal(darkBlocks?.length, 4, 'Review the theme selectors after changing the pinned upstream');
 const manual = ':root:has(link.dark-scheme[media="all"])';
 const automatic = ':root:has(link.dark-scheme[media="(prefers-color-scheme: dark)"])';
-const base = original.replaceAll('html.scheme-dark', manual);
+// Keep native text sizes while preserving the pinned component source.
+const base = original.replaceAll('html.scheme-dark', manual).replace(/^\s*font-size:[^;]+;\n/gm, '');
 const autoDark = darkBlocks.join('\n').replaceAll('html.scheme-dark', automatic);
 const reference = readFileSync(file('vendor/v2ex-claude-v1.6.0.tokens.css'), 'utf8');
 const tokens = reference.split(':root:root {')[1].split('/*')[0].match(/^\s*--vc-[^;]+;/gm);
@@ -39,9 +40,9 @@ for (const match of css.matchAll(/url\("(https?:[^"]+)"\)/g)) {
 }
 
 const usercss = `/* ==UserStyle==
-@name         Linux DO CLAUDE Theme
+@name         LD Claude Theme
 @namespace    local.linux-do-claude-paper
-@version      1.2.3
+@version      1.2.4
 @description  Warm paper and terracotta theme, adapted from KIY7086/LINUX-DO-Theme.
 @author       Local adaptation, component styles by KIY7086
 @license      GPL-3.0
@@ -55,9 +56,9 @@ ${css}
 }
 `;
 const userscript = `// ==UserScript==
-// @name         Linux DO CLAUDE Theme
+// @name         LD Claude Theme
 // @namespace    local.linux-do-claude-paper
-// @version      1.2.3
+// @version      1.2.4
 // @description  Warm paper and terracotta theme, adapted from KIY7086/LINUX-DO-Theme.
 // @author       Local adaptation, component styles by KIY7086
 // @license      GPL-3.0

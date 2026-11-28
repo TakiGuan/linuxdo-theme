@@ -7,7 +7,7 @@
 - License: GNU General Public License v3.0, included in `LICENSE`.
 - Reused files: `src/header.css`, `src/button.css`, `src/topic-list.css`, `src/dialog.css`, `src/badge.css`, and `src/user-card.css`.
 
-The source files are concatenated without behavioral changes in `vendor/kiy-components.css`, with trailing whitespace removed. The build adapts dark-mode selectors, and `claude.css` supplies the local typography and palette mappings. Modified on 2026-11-28. The resulting adaptation is distributed under GPL-3.0.
+The source files are concatenated without behavioral changes in `vendor/kiy-components.css`, with trailing whitespace removed. The build adapts dark-mode selectors and omits component font-size declarations to preserve native site sizes. `claude.css` supplies the local typography and palette mappings. Modified on 2026-11-28. The resulting adaptation is distributed under GPL-3.0.
 
 ## V2EX Claude visual reference
 

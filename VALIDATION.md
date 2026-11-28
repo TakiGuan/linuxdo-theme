@@ -2,6 +2,15 @@
 
 Checked on 2026-11-28 using the public, signed-out LINUX DO site through the existing local proxy. No account settings, posts, or replies were changed. Browser theme controls were exercised only in a temporary test context.
 
+## v1.2.4 native font sizes and shorter name
+
+- Removed fixed list-title, detail-heading, post, reply, and editor-preview sizes. Font shorthands were split into family, weight, and line-height declarations so they no longer override the site's font size.
+- The build omits font-size declarations from the reused tag and badge components while preserving the pinned vendor source. The theme retains its existing fonts, weights, line-height ratios, and palette.
+- Both editions now display `LD Claude Theme`. Filenames, namespace, and update URLs remain unchanged.
+- Compared every loaded body element's computed font size with the injected stylesheet enabled and disabled. Horizon list/topic pages matched at 1440px and 390px, and Default list/topic pages matched at 1440px, including loaded replies. No tested page had horizontal overflow.
+- Horizon's desktop list and post text return to approximately 18.38px, and its detail heading returns to approximately 28.02px. Its narrow detail heading uses approximately 24.25px. Default post and reply text use 16px. These are observed native values, not replacement constants in the theme.
+- Build, JavaScript syntax, shared-payload/palette/font checks, whitespace checks, and the typography source scan passed. Generated CSS contains no font-size declarations or font shorthands. Signed-in editor and badge screens, account text-size preferences, and extension-driven updates were not exercised.
+
 ## v1.2.3 V2EX title hierarchy
 
 - The pinned V2EX CSS uses `--vc-ink` for `.item_title a:any-link` and `--vc-muted` for `.item_title a:visited`. The earlier blanket warm-gray list styling erased that distinction.
