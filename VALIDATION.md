@@ -2,6 +2,17 @@
 
 Checked on 2026-11-28 using the public, signed-out LINUX DO site through the existing local proxy. No account settings, posts, or replies were changed. Browser theme controls were exercised only in a temporary test context.
 
+## v1.2.0 softer hierarchy and Chinese typography
+
+- The 13 palette pairs still match the pinned reference. Topic cards now use `--vc-line` instead of Horizon's control-strength borders. Their contrast against the paper surface falls from 3.53:1 to 1.24:1 in light mode and from 3.93:1 to 1.36:1 in dark mode. Input and selector borders keep the stronger control color.
+- Topic-list titles, author/time metadata, inactive navigation, sidebar links, and the welcome heading use warm gray. Title contrast is 6.40:1 in light mode and 7.58:1 in dark mode. Hovered titles and active navigation retain terracotta.
+- Informational notices and the site banner use the neutral fill. Announcement text, links, bold emphasis, dismiss controls, category colors, and warning/error classes remain available. Card hover shadows are removed.
+- Both font stacks now prefer local Noto Sans CJK SC, Source Han Sans SC, or Noto Sans SC, followed by Microsoft YaHei and PingFang SC. Songti/SimSun/serif Chinese fallbacks are omitted. This intentionally differs from the official Claude.ai fallback sequence.
+- Chromium's rendered-font inspection confirmed Noto Sans CJK SC for Chinese in both Horizon topic-list titles and post content, Anthropic Sans for Latin list text, and Anthropic Serif for Latin prose. Titles and main posts remain 16px, replies remain 15px, and code retains its monospace stack. No per-character scaling is applied.
+- Verified Horizon light/dark, manual mode against the opposite system preference, sidebar expansion/collapse, full reload, topic navigation and browser back. CSS was placed before the site's stylesheets to check cascade order. Desktop 1440px and 390px/320px list/topic views had no page-level horizontal overflow.
+- Default light/dark and a 390px list were checked as regression controls. Impeccable's targeted source detector returned no findings. This source scan supplements the rendered color/font checks and does not constitute a complete accessibility audit.
+- Build, JavaScript syntax, shared payload, pinned palette, and revised font-stack checks passed. Chinese appearance on other machines still depends on installed fonts. Extension-driven updates and signed-in screens were not exercised.
+
 ## v1.1.1 Horizon compatibility
 
 - Reproduced the reported mismatch by selecting Horizon (theme ID `-2`) with v1.1.0. Its served palette CSS declares literal accent-derived colors with `!important`, overriding ordinary custom-property mappings.
@@ -42,8 +53,8 @@ Checked on 2026-11-28 using the public, signed-out LINUX DO site through the exi
 - Tested the actual CSS and userscript payload using a `GM_addStyle` shim in Chromium, not installation through the Stylus or Tampermonkey extension UI.
 - Signed-in composer, private messages, notifications, moderation, and other account-only screens were not exercised.
 - Mobile checks used Chromium viewport emulation, not physical mobile devices.
-- Category colors, site logos, avatars, images, and semantic warning/error colors retain their original meaning. Font and palette definitions match the reference, but Discourse and V2EX layouts differ.
-- Chinese glyph rendering still depends on locally installed fonts. Preserving the official fallback order cannot guarantee identical pixels across operating systems.
+- Category colors, site logos, avatars, images, and semantic warning/error colors retain their original meaning. Palette definitions match the reference, while typography and component mappings include the intentional changes recorded above. Discourse and V2EX layouts differ.
+- Chinese glyph rendering still depends on locally installed fonts. A common sans-serif fallback order cannot guarantee identical pixels across operating systems.
 - The published edition includes GitHub update URLs. Extension-driven installation and update checks have not been exercised.
 
 ## Reference hashes

@@ -1,4 +1,4 @@
-/* Palette tokens follow the pinned V2EX reference. Typography follows Claude.ai. */
+/* V2EX palette, Claude Latin fonts, and local sans-serif Chinese fonts. */
 /* Keep Discourse's own color-scheme and layout. */
 :root:root {
   --font-family: var(--vc-ui);
@@ -60,6 +60,7 @@
   --d-selected: var(--vc-clay-tint) !important;
   --d-selected-hover: var(--vc-hover);
   --d-hover: var(--vc-hover) !important;
+  --d-nav-color: var(--vc-muted);
   --d-nav-color--active: var(--vc-clay) !important;
   --d-nav-bg-color--active: transparent;
   --d-nav-underline-color: var(--vc-clay);
@@ -92,7 +93,7 @@
   --search-color: var(--vc-clay) !important;
   --link-color: var(--vc-clay) !important;
   --link-color-hover: var(--vc-action-hover) !important;
-  --d-nav-color--hover: var(--vc-clay) !important;
+  --d-nav-color--hover: var(--vc-ink) !important;
   --d-sidebar-active-color: var(--vc-clay) !important;
   --d-sidebar-suffix-color: var(--vc-muted) !important;
   --d-sidebar-active-prefix-background: var(--vc-clay-tint) !important;
@@ -136,20 +137,27 @@ html .d-header { background: var(--vc-sheet); backdrop-filter: none; box-shadow:
 .topic-list .d-icon.d-icon-far-square {
   color: var(--vc-muted); background: none; mask-image: none;
 }
-.sidebar-wrapper, .sidebar-container, .sidebar-footer-wrapper { background: var(--vc-canvas); }
+.sidebar-wrapper, .sidebar-container, .sidebar-footer-wrapper, .sidebar-hamburger-dropdown {
+  background: var(--vc-canvas);
+  /* The site also declares these variables on body. */
+  --d-sidebar-link-color: var(--vc-muted);
+  --d-sidebar-active-color: var(--vc-clay);
+}
 .sidebar-section-link-wrapper .sidebar-section-link.active {
   background: var(--vc-clay-tint); color: var(--vc-clay); border-radius: 6px;
 }
 .sidebar-section-link-wrapper .sidebar-section-link.active .d-icon { color: var(--vc-clay); }
 .sidebar-section-link-wrapper .sidebar-section-link:hover { background: var(--vc-hover); }
+html .welcome-banner__title { color: var(--vc-muted); }
 
 .topic-list { background: var(--vc-sheet); border-radius: 12px; }
-.topic-list .topic-list-item { border-bottom-color: var(--vc-line); }
+#list-area .topic-list .topic-list-item { border-color: var(--vc-line); box-shadow: none; }
 .topic-list .topic-list-item:hover { background-color: var(--vc-canvas); }
-.topic-list .topic-list-item .main-link a.title { color: var(--vc-ink); font: 400 16px/1.45 var(--vc-ui); }
+.topic-list .topic-list-item .main-link a.title { color: var(--vc-muted); font: 400 16px/1.45 var(--vc-ui); }
 .topic-list .topic-list-item.visited .main-link a.title { color: var(--vc-muted); }
 .topic-list .topic-list-item .main-link a.title:hover { color: var(--vc-clay); }
 .topic-list :is(.posts, .views, .age) { font-variant-numeric: tabular-nums; }
+.topic-list :is(.topic-activity__username, .relative-date) { color: var(--vc-muted); }
 .topic-list :is(.badge-posts, .views) .number { color: var(--vc-muted); }
 .topic-list [class*="heatmap-"] .number { color: var(--vc-clay); }
 .topic-list .link-bottom-line { margin-top: 5px; }
@@ -184,7 +192,8 @@ html .d-header { background: var(--vc-sheet); backdrop-filter: none; box-shadow:
 .btn.btn-primary :is(.d-icon, .d-button-label) { color: inherit; }
 .btn.btn-primary:not(:disabled):hover { background: var(--vc-action-hover); color: var(--vc-on-action); }
 .btn:disabled { cursor: not-allowed; }
-.alert.alert-info { background: var(--vc-clay-tint); color: var(--vc-ink); border-radius: 8px; }
+html .alert.alert-info, html #banner { background: var(--vc-fill); color: var(--vc-muted); border-radius: 8px; }
+#banner strong { color: var(--vc-ink); }
 .alert.alert-info a { color: var(--vc-clay); }
 :is(.d-modal__container, .dialog-content, .menu-panel, .fk-d-menu__inner-content) {
   background: var(--vc-sheet); color: var(--vc-ink); border-color: var(--vc-line);

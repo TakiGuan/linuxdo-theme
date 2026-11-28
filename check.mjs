@@ -27,9 +27,11 @@ const faces = css.match(/@font-face \{[^}]+\}/g);
 assert.equal(faces.length, fonts.length);
 const urls = [...css.matchAll(/url\("([^"]+)"\)/g)].map(match => match[1]);
 assert.deepEqual(urls, fonts.map(name => `https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/${name}`));
-assert(!/SimSun|V2EX Poppins|V2EX Lora/.test(css), 'Do not restore the old typography');
+assert(!/SimSun|Songti|Noto Serif|Source Han Serif|V2EX Poppins|V2EX Lora/.test(css), 'Do not restore serif Chinese fallbacks or the old Latin fonts');
 assert(css.includes('--vc-ui: "anthropic-sans"'));
 assert(css.includes('--vc-reading: "anthropic-serif"'));
-const cjk = '"Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC"';
-assert(css.includes(cjk), 'Preserve the observed official Simplified Chinese fallback order');
-console.log('PASS: shared CSS, 13 unchanged palette pairs, official font URLs and CJK fallback, no embedded proprietary fonts.');
+const cjk = '"Noto Sans CJK SC", "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif';
+for (const [role, latin] of [['ui', 'sans'], ['reading', 'serif']]) {
+  assert(css.includes(`--vc-${role}: "anthropic-${latin}", ${cjk};`), 'UI and prose must use the same Chinese fallback order');
+}
+console.log('PASS: shared CSS, 13 unchanged palette pairs, official Latin fonts and sans-serif Chinese fallbacks, no embedded proprietary fonts.');

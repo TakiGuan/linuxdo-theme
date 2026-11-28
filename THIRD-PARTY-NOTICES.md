@@ -29,6 +29,6 @@ Original font URLs:
 
 ## Claude.ai typography
 
-`typography.css` references the Anthropic Sans and Anthropic Serif webfont URLs and fallback chains observed on https://claude.ai/login on 2026-11-28. Both normal and italic faces remain hosted on `assets-proxy.anthropic.com`. No proprietary font binaries are redistributed or covered by this project's GPL license. Their availability and any applicable usage terms are controlled by the provider.
+`typography.css` references the Anthropic Sans and Anthropic Serif webfont URLs observed on https://claude.ai/login on 2026-11-28. Both normal and italic faces remain hosted on `assets-proxy.anthropic.com`. Since v1.2.0, the local Chinese fallback chain intentionally uses sans-serif fonts instead of the official serif fallback. Those local fonts are not bundled or downloaded by the theme. No proprietary font binaries are redistributed or covered by this project's GPL license. Their availability and any applicable usage terms are controlled by the provider.
 
 This is an unofficial community theme, not affiliated with LINUX DO, V2EX, or Anthropic. Product names and trademarks belong to their respective owners.
