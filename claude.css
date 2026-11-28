@@ -1,4 +1,4 @@
-/* Font and palette tokens are copied verbatim from the pinned v1.6.0 reference by build.mjs. */
+/* Palette tokens follow the pinned V2EX reference. Typography follows Claude.ai. */
 /* Keep Discourse's own color-scheme and layout. */
 :root:root {
   --font-family: var(--vc-ui);
@@ -105,7 +105,7 @@
   scrollbar-color: var(--vc-control) var(--vc-canvas);
 }
 
-body { background: var(--vc-canvas); color: var(--vc-ink); font-family: var(--vc-ui); }
+body { background: var(--vc-canvas); color: var(--vc-ink); font-family: var(--vc-ui) !important; }
 ::selection { background: var(--vc-clay-tint); color: var(--vc-ink); }
 :is(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--vc-clay);

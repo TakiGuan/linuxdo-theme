@@ -19,12 +19,16 @@ The source files are concatenated without behavioral changes in `vendor/kiy-comp
 
 ## Poppins and Lora
 
-The original WOFF2 font files are distributed under the SIL Open Font License 1.1. Copyright and license notices are included in `vendor/fonts/Poppins-OFL.txt` and `vendor/fonts/Lora-OFL.txt`, and in both generated installation files.
+The original WOFF2 font files are distributed under the SIL Open Font License 1.1. Copyright and license notices are included in `vendor/fonts/Poppins-OFL.txt` and `vendor/fonts/Lora-OFL.txt`. These files remain as reference assets for v1.0.0 and are not embedded in the current build.
 
 Original font URLs:
 
 - https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecnFHGPc.woff2
 - https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFd2JQEk.woff2
 - https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwr7I_FMl_E.woff2
+
+## Claude.ai typography
+
+`typography.css` references the Anthropic Sans and Anthropic Serif webfont URLs and fallback chains observed on https://claude.ai/login on 2026-11-28. Both normal and italic faces remain hosted on `assets-proxy.anthropic.com`. No proprietary font binaries are redistributed or covered by this project's GPL license. Their availability and any applicable usage terms are controlled by the provider.
 
 This is an unofficial community theme, not affiliated with LINUX DO, V2EX, or Anthropic. Product names and trademarks belong to their respective owners.

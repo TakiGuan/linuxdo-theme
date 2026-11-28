@@ -2,7 +2,18 @@
 
 Checked on 2026-11-28 using the public, signed-out LINUX DO site through the existing local proxy. No account settings, posts, or replies were changed. Browser theme controls were exercised only in a temporary test context.
 
-## Passed
+## v1.1.0 typography update
+
+- Replaced Poppins/Lora with the four normal/italic Anthropic Sans and Anthropic Serif faces served by the public Claude.ai page. No proprietary font binaries are bundled.
+- On the test machine, Chromium's rendered-font inspection reported Anthropic Serif Variable Text for Latin prose and PingFang SC for Chinese on both the official page and the themed public LINUX DO topic.
+- All four official font faces loaded successfully from the LINUX DO origin. This verifies current CORS access through the existing proxy.
+- Desktop light and 390px dark topic rendering were inspected. At 320px the topic still had no page-level horizontal overflow, and inline code retained the monospace stack.
+- With requests to the official font host deliberately blocked, font faces reported errors while all 944 characters of the test post remained visible through local fallbacks.
+- The 13 reference light/dark palette pairs remain unchanged. The two UI/reading font stacks intentionally differ from v1.0.0. Code fonts are unchanged.
+- `node build.mjs`, `node --check linux-do-claude.user.js`, and `node check.mjs` pass. The two installation formats have identical CSS payloads.
+- Font URLs may change or become inaccessible. Fallback behavior is part of the theme, and the official font files contain no Chinese glyphs. The observed official CJK sequence is retained without adding SimSun.
+
+## v1.0.0 baseline checks
 
 - `node build.mjs` and `node --check linux-do-claude.user.js`.
 - The Stylus and Tampermonkey editions contain identical CSS payloads.
@@ -22,7 +33,7 @@ Checked on 2026-11-28 using the public, signed-out LINUX DO site through the exi
 - Signed-in composer, private messages, notifications, moderation, and other account-only screens were not exercised.
 - Mobile checks used Chromium viewport emulation, not physical mobile devices.
 - Category colors, site logos, avatars, images, and semantic warning/error colors retain their original meaning. Font and palette definitions match the reference, but Discourse and V2EX layouts differ.
-- Chinese glyph rendering still depends on locally installed fonts, exactly as in the reference. Preserving the same fallback order cannot guarantee identical pixels across operating systems.
+- Chinese glyph rendering still depends on locally installed fonts. Preserving the official fallback order cannot guarantee identical pixels across operating systems.
 - The published edition includes GitHub update URLs. Extension-driven installation and update checks have not been exercised.
 
 ## Reference hashes

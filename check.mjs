@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
 import { runInNewContext } from 'node:vm';
 
 const read = name => readFileSync(new URL(name, import.meta.url));
@@ -14,20 +13,23 @@ assert.equal(usercss.slice(usercss.indexOf('@-moz-document')).replace(/^@-moz-do
 const reference = read('vendor/v2ex-claude-v1.6.0.tokens.css').toString();
 const tokens = reference.match(/^\s*--vc-[^;]+;/gm);
 assert.equal(tokens.length, 20);
-for (const token of tokens) assert(css.includes(token.trim()));
+const preservedTokens = tokens.filter(token => !/^\s*--vc-(ui|reading):/.test(token));
+assert.equal(preservedTokens.length, 18);
+for (const token of preservedTokens) assert(css.includes(token.trim()));
 assert.equal((reference.match(/light-dark\(#[0-9a-f]{6}, #[0-9a-f]{6}\)/g) || []).length, 13);
-assert(!/@import\b|url\(\s*["']?https?:/i.test(css));
+assert(!/@import\b/i.test(css));
 assert(script.includes('// @match        https://linux.do/*'));
 const fonts = [
-  ['poppins-400.woff2', '3dc5d0c52428fe1696264907a1054ebbaac07f8cbe45832c105f819c2ae397c0'],
-  ['poppins-600.woff2', '872e862918591a9e824dc03ed92f05729435ffbb8ebbb10eff7eda26592b1798'],
-  ['lora-variable.woff2', '6b102ab35aa1f2b315788bb4853434ed1e52137603bf7a3da71a682276748d45'],
+  'c03e914a7-Cbkh73en.woff2', 'c9d3a3a49-CJtkx3-S.woff2',
+  'c66fc489e-2VcCjn5t.woff2', 'cc410af59-Dcb-9NUS.woff2',
 ];
 const faces = css.match(/@font-face \{[^}]+\}/g);
 assert.equal(faces.length, fonts.length);
-fonts.forEach(([name, hash], index) => {
-  const bytes = read(`vendor/fonts/${name}`);
-  assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
-  assert(Buffer.from(faces[index].match(/base64,([^"']+)/)[1], 'base64').equals(bytes));
-});
-console.log('PASS: identical edition CSS, 20 reference tokens, 13 palette pairs, 3 pinned fonts, and scoped offline styling.');
+const urls = [...css.matchAll(/url\("([^"]+)"\)/g)].map(match => match[1]);
+assert.deepEqual(urls, fonts.map(name => `https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/${name}`));
+assert(!/SimSun|V2EX Poppins|V2EX Lora/.test(css), 'Do not restore the old typography');
+assert(css.includes('--vc-ui: "anthropic-sans"'));
+assert(css.includes('--vc-reading: "anthropic-serif"'));
+const cjk = '"Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC"';
+assert(css.includes(cjk), 'Preserve the observed official Simplified Chinese fallback order');
+console.log('PASS: shared CSS, 13 unchanged palette pairs, official font URLs and CJK fallback, no embedded proprietary fonts.');
