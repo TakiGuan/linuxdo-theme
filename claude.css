@@ -1,0 +1,188 @@
+/* Font and palette tokens are copied verbatim from the pinned v1.6.0 reference by build.mjs. */
+/* Keep Discourse's own color-scheme and layout. */
+:root:root {
+  --font-family: var(--vc-ui);
+  --heading-font-family: var(--vc-ui);
+  --primary: var(--vc-ink);
+  --primary-very-low: var(--vc-fill);
+  --primary-low: var(--vc-line);
+  --primary-low-mid: var(--vc-control);
+  --primary-medium: var(--vc-muted);
+  --primary-high: var(--vc-muted);
+  --primary-very-high: var(--vc-ink);
+  --primary-50: var(--vc-fill);
+  --primary-100: var(--vc-line);
+  --primary-200: var(--vc-line);
+  --primary-300: var(--vc-control);
+  --primary-400: var(--vc-control);
+  --primary-500: var(--vc-muted);
+  --primary-600: var(--vc-muted);
+  --primary-700: var(--vc-ink);
+  --primary-800: var(--vc-ink);
+  --primary-900: var(--vc-ink);
+  --secondary: var(--vc-sheet);
+  --secondary-low: var(--vc-ink);
+  --secondary-medium: var(--vc-muted);
+  --secondary-high: var(--vc-fill);
+  --secondary-very-high: var(--vc-fill);
+  --tertiary: var(--vc-clay);
+  --tertiary-hover: var(--vc-action-hover);
+  --tertiary-low: var(--vc-clay-tint);
+  --tertiary-very-low: var(--vc-clay-tint);
+  --tertiary-25: var(--vc-clay-tint);
+  --tertiary-50: var(--vc-clay-tint);
+  --tertiary-100: var(--vc-clay-tint);
+  --tertiary-200: var(--vc-clay-tint);
+  --tertiary-300: var(--vc-clay-tint);
+  --tertiary-400: var(--vc-clay);
+  --tertiary-500: var(--vc-clay);
+  --tertiary-600: var(--vc-clay);
+  --tertiary-700: var(--vc-clay);
+  --tertiary-800: var(--vc-clay);
+  --tertiary-900: var(--vc-clay);
+  --tertiary-or-white: var(--vc-clay);
+  --tertiary-or-tertiary-low: var(--vc-clay);
+  --tertiary-medium: var(--vc-clay);
+  --tertiary-high: var(--vc-clay);
+  --tertiary-med-or-tertiary: var(--vc-clay);
+  --tertiary-low-or-tertiary-high: var(--vc-clay-tint);
+  --primary-low-mid-or-secondary-high: var(--vc-line);
+  --primary-low-mid-or-secondary-low: var(--vc-line);
+  --primary-med-or-secondary-med: var(--vc-muted);
+  --primary-low-or-secondary-high: var(--vc-fill);
+  --primary-low-mid-or-secondary-low-mid: var(--vc-control);
+  --highlight: var(--vc-clay-tint);
+  --highlight-medium: var(--vc-clay-tint);
+  --highlight-high: var(--vc-clay);
+  --heat-low: var(--vc-clay);
+  --heat-medium: var(--vc-clay);
+  --heat-high: var(--vc-clay);
+  --d-selected: var(--vc-clay-tint);
+  --d-selected-hover: var(--vc-hover);
+  --d-hover: var(--vc-hover);
+  --d-nav-color--active: var(--vc-clay);
+  --d-nav-bg-color--active: transparent;
+  --d-nav-underline-color: var(--vc-clay);
+  --d-sidebar-border-color: var(--vc-line);
+  --d-sidebar-background: var(--vc-canvas);
+  --d-sidebar-footer-fade: var(--vc-canvas);
+  --d-sidebar-highlight-background: var(--vc-clay-tint);
+  --d-sidebar-highlight-color: var(--vc-clay);
+  --d-sidebar-link-color: var(--vc-muted);
+  --topic-timeline-border-color: var(--vc-line);
+  --topic-timeline-handle-color: var(--vc-clay);
+  --header_background: var(--vc-sheet);
+  --header_primary: var(--vc-ink);
+  --header_primary-low-mid: var(--vc-muted);
+  --header_primary-medium: var(--vc-muted);
+  --header_primary-high: var(--vc-muted);
+  --header_primary-very-high: var(--vc-ink);
+  --input-bg: var(--vc-sheet);
+  --input-text-color: var(--vc-ink);
+  --input-border-color: var(--vc-control);
+  --d-input-bg-color: var(--vc-sheet);
+  --d-input-text-color: var(--vc-ink);
+  --d-input-border: 1px solid var(--vc-control);
+
+  /* Map the reused KIY components onto the same light/dark palette. */
+  --ld-70: var(--vc-clay);
+  --ld-80: var(--vc-clay);
+  --surface-bg: var(--vc-sheet);
+  --surface-bg-dark: var(--vc-sheet);
+  --header-bg: var(--vc-sheet);
+  --header-bg-dark: var(--vc-sheet);
+  --background: var(--vc-canvas);
+  --background-dark: var(--vc-canvas);
+  --panel-shadow: 0 2px 8px #14141308;
+  --panel-shadow-dark: 0 2px 8px #00000018;
+  --pebble-shadow: none;
+  --pebble-shadow-dark: none;
+
+  background: var(--vc-canvas);
+  color: var(--vc-ink);
+  accent-color: var(--vc-clay);
+  caret-color: var(--vc-clay);
+  scrollbar-color: var(--vc-control) var(--vc-canvas);
+}
+
+body { background: var(--vc-canvas); color: var(--vc-ink); font-family: var(--vc-ui); }
+::selection { background: var(--vc-clay-tint); color: var(--vc-ink); }
+:is(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--vc-clay);
+  outline-offset: 3px;
+}
+::placeholder { color: var(--vc-muted); opacity: 1; }
+:is(input, textarea) { caret-color: var(--vc-clay); }
+
+/* The reference uses paper surfaces instead of translucent chrome. */
+html .d-header { backdrop-filter: none; box-shadow: none; border-color: var(--vc-line); }
+/* Keep native SVGs instead of the upstream theme's optional icon masks. */
+.d-header-icons .ai-bot-button .d-icon.d-icon-robot,
+.topic-list .d-icon.d-icon-far-square {
+  color: var(--vc-muted); background: none; mask-image: none;
+}
+.sidebar-wrapper, .sidebar-container, .sidebar-footer-wrapper { background: var(--vc-canvas); }
+.sidebar-section-link-wrapper .sidebar-section-link.active {
+  background: var(--vc-clay-tint); color: var(--vc-clay); border-radius: 6px;
+}
+.sidebar-section-link-wrapper .sidebar-section-link.active .d-icon { color: var(--vc-clay); }
+.sidebar-section-link-wrapper .sidebar-section-link:hover { background: var(--vc-hover); }
+
+.topic-list { background: var(--vc-sheet); border-radius: 12px; }
+.topic-list .topic-list-item { border-bottom-color: var(--vc-line); }
+.topic-list .topic-list-item:hover { background-color: var(--vc-canvas); }
+.topic-list .topic-list-item .main-link a.title { color: var(--vc-ink); font: 400 16px/1.45 var(--vc-ui); }
+.topic-list .topic-list-item.visited .main-link a.title { color: var(--vc-muted); }
+.topic-list .topic-list-item .main-link a.title:hover { color: var(--vc-clay); }
+.topic-list :is(.posts, .views, .age) { font-variant-numeric: tabular-nums; }
+.topic-list :is(.badge-posts, .views) .number { color: var(--vc-muted); }
+.topic-list [class*="heatmap-"] .number { color: var(--vc-clay); }
+.topic-list .link-bottom-line { margin-top: 5px; }
+.discourse-tag.box { background: var(--vc-fill); color: var(--vc-muted); border-radius: 4px; }
+
+#topic-title h1 { color: var(--vc-ink); font: 600 clamp(18px, 1.85vw, 24px)/1.28 var(--vc-reading); text-wrap: balance; }
+.topic-body { border-top-color: var(--vc-line); }
+.topic-body .regular.contents { background: var(--vc-sheet); }
+.topic-meta-data .names .username a { color: var(--vc-ink); }
+.topic-body .cooked, .d-editor-preview {
+  font-family: var(--vc-reading); font-size: 15px; line-height: 1.7;
+  color: var(--vc-ink); overflow-wrap: break-word;
+}
+#post_1 .cooked, .d-editor-preview { font-size: 16px; line-height: 1.85; }
+.cooked :is(h1, h2, h3, h4) { font-family: var(--vc-reading); line-height: 1.5; }
+.cooked a { color: var(--vc-clay); text-decoration: underline; text-underline-offset: 0.17em; }
+.cooked a:hover { text-decoration: underline; }
+.cooked :is(blockquote, aside.quote .title) { background: var(--vc-fill); border-color: var(--vc-line); }
+.cooked :is(code, pre), .d-editor-input { font-family: var(--vc-mono); }
+.cooked pre { background: var(--vc-fill); border: 1px solid var(--vc-line); border-radius: 8px; }
+.cooked code { background-color: var(--vc-fill); }
+.cooked :not(pre) > code { color: var(--vc-clay); }
+.cooked :is(th, td), .cooked aside.onebox { border-color: var(--vc-line); }
+.timeline-container .topic-timeline :is(.timeline-handle, .timeline-scrollarea) {
+  border-color: var(--vc-clay);
+}
+.timeline-container .topic-timeline .timeline-handle { background: var(--vc-clay); }
+
+.btn.btn-primary {
+  background: var(--vc-action); color: var(--vc-on-action); border-color: var(--vc-action);
+}
+.btn.btn-primary :is(.d-icon, .d-button-label) { color: inherit; }
+.btn.btn-primary:not(:disabled):hover { background: var(--vc-action-hover); color: var(--vc-on-action); }
+.btn:disabled { cursor: not-allowed; }
+.alert.alert-info { background: var(--vc-clay-tint); color: var(--vc-ink); border-radius: 8px; }
+.alert.alert-info a { color: var(--vc-clay); }
+:is(.d-modal__container, .dialog-content, .menu-panel, .fk-d-menu__inner-content) {
+  background: var(--vc-sheet); color: var(--vc-ink); border-color: var(--vc-line);
+}
+#reply-control, .d-editor-textarea-wrapper { background: var(--vc-sheet); }
+
+@media (max-width: 767px) {
+  .d-header-wrap { padding: 6px; }
+  .d-header .title { padding: 2px; }
+  .topic-list .topic-list-body .topic-list-data { padding: 10px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn .d-icon, .d-header .title, .d-header-icons .btn-flat,
+  .topic-list tr td:first-of-type { transition: none !important; }
+}

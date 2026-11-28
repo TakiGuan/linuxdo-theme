@@ -1,0 +1,47 @@
+/* Font declarations and design tokens from V2EX Claude v1.6.0 by yuyinws.
+ * Source: https://cdn.jsdelivr.net/gh/yuyinws/v2ex-theme@v1.6.0/v2ex-claude.css
+ * Full source SHA-256: 53e7aee417ed8578eb2e9f512f77417d5cf24653df67bbc28861ac5b3e3329b5
+ */
+@font-face {
+  font-family: "V2EX Poppins";
+  src: url("https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecnFHGPc.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "V2EX Poppins";
+  src: url("https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFd2JQEk.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "V2EX Lora";
+  src: url("https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwr7I_FMl_E.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root:root {
+  --vc-ui: "V2EX Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vc-reading: "V2EX Lora", Georgia, "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", SimSun, serif;
+  --vc-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --vc-canvas: light-dark(#faf9f5, #141413);
+  --vc-sheet: light-dark(#fffefa, #1e1d1a);
+  --vc-fill: light-dark(#f3f0e8, #282621);
+  --vc-hover: light-dark(#eeeadf, #312d27);
+  --vc-line: light-dark(#e8e6dc, #37342d);
+  --vc-control: light-dark(#8e877a, #82796b);
+  --vc-ink: light-dark(#141413, #faf9f5);
+  --vc-muted: light-dark(#625e55, #b0aea5);
+  --vc-clay: light-dark(#973f28, #f0a88e);
+  --vc-clay-tint: light-dark(#f7e7dd, #3a2820);
+  --vc-action: light-dark(#973f28, #d97757);
+  --vc-action-hover: light-dark(#7b321f, #e68f73);
+  --vc-on-action: light-dark(#fffefa, #141413);
+  --vc-radius: 14px;
+  --vc-pad: 20px;
+  --vc-gutter: clamp(14px, 3vw, 28px);
+  --vc-logo-filter: brightness(0) invert(.08);
+}
