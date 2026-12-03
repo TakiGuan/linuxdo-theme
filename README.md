@@ -1,65 +1,92 @@
 # LD Claude Theme
 
-A warm-paper and terracotta theme for [LINUX DO](https://linux.do/), available for Stylus and Tampermonkey. It adapts components from [KIY7086/LINUX-DO-Theme](https://github.com/KIY7086/LINUX-DO-Theme), keeps the palette of the [V2EX Claude v1.6.0 reference](https://cdn.jsdelivr.net/gh/yuyinws/v2ex-theme@v1.6.0/v2ex-claude.css), and uses the official Anthropic Sans and Anthropic Serif webfonts served by Claude.ai.
+**让 LINUX DO，多一点纸上的阅读感。**
 
-Choose one installation format. Do not enable both editions or the original KIY theme at the same time.
+暖纸色、墨色文字与陶土色点缀，为 [LINUX DO](https://linux.do/) 带来 Claude 风格的阅读体验。支持浅色与深色模式，中文正文优先使用思源宋体，还可按需展开楼中楼讨论。
 
-## Stylus, theme only
+**简体中文** · [English](README.en.md)
 
-1. Install [Stylus](https://github.com/openstyles/stylus).
-2. [Install LD Claude Theme for Stylus](https://raw.githubusercontent.com/TakiGuan/linuxdo-theme/main/linux-do-claude.user.css).
-3. Confirm installation. The included URL rule limits it to `https://linux.do/`.
-4. Refresh LINUX DO. Use the forum's existing Light, Dark, or Auto control.
+[安装 Tampermonkey 版](https://raw.githubusercontent.com/TakiGuan/linuxdo-theme/main/linux-do-claude.user.js) · [安装 Stylus 版](https://raw.githubusercontent.com/TakiGuan/linuxdo-theme/main/linux-do-claude.user.css) · [反馈问题](https://github.com/TakiGuan/linuxdo-theme/issues)
 
-If the browser shows source text, open the Stylus dashboard, create a style, choose **Import from Mozilla format**, paste the complete file, and save. This manual fallback needs no local-file permissions.
+![LD Claude Theme 预览：浅色与深色阅读界面，以及展开的楼中楼回复](docs/assets/theme-preview.png)
 
-## Tampermonkey, theme and inline replies
+<sub>使用 v1.3.1 主题与楼中楼脚本在本地渲染的示例内容，不是线上论坛截图。点击图片查看大图。</sub>
 
-Install [Tampermonkey](https://www.tampermonkey.net/), then [install LD Claude Theme for Tampermonkey](https://raw.githubusercontent.com/TakiGuan/linuxdo-theme/main/linux-do-claude.user.js) and refresh LINUX DO. If the browser shows source text, create a new script and replace all template text with the complete file. Enable script execution if Tampermonkey prompts for browser permission.
+## 为阅读留出空间
 
-The only userscript grant is `GM_addStyle`. Since v1.3.0, the script also adds inline reply controls and uses ordinary same-origin `fetch` with your existing site session. There are no polling loops, account-storage reads, or automatic posting requests. The CSS loads official font files from `assets-proxy.anthropic.com`, using the browser's existing proxy and cache. If those requests fail or the site blocks remote fonts, text falls back to local fonts. Disable the style or script and refresh to restore the original appearance.
+- **白天温润，夜晚沉静。** 暖纸色与深墨色两套配色，跟随论坛的浅色、深色或自动设置。
+- **中文有宋体的韵味。** 正文、主题详情标题与楼中楼优先使用思源宋体，西文搭配 Anthropic Serif。界面使用 Anthropic Sans 与系统中文字体。
+- **讨论就在原楼层下面。** Tampermonkey 版点击回复数即可展开讨论，支持嵌套回复与继续加载，随时回到原楼。
+- **保留熟悉的论坛。** 沿用原有导航、帖子顺序、编辑器和字号设置，保留分类色与有意义的状态色。支持 Default 与 Horizon 主题布局。
 
-Both editions provide GitHub update URLs. Update checks and downloads follow the extension's own settings. If upgrading from the earlier local edition, disable any duplicate installation and keep only one copy enabled.
+## 选择安装方式
 
-Version 1.2.4 renames the extension entry to **LD Claude Theme**. Use the existing entry's update action when upgrading. If reinstalling creates a second entry under the new name, disable the old entry to avoid overlapping styles.
+| | Tampermonkey 版 | Stylus 版 |
+| --- | --- | --- |
+| 浅色 / 深色主题与字体 | 支持 | 支持 |
+| 按需展开楼中楼 | 支持 | 不包含 |
+| 适合 | 想要主题和楼中楼体验 | 只想调整外观 |
+| 安装入口 | [安装脚本](https://raw.githubusercontent.com/TakiGuan/linuxdo-theme/main/linux-do-claude.user.js) | [安装样式](https://raw.githubusercontent.com/TakiGuan/linuxdo-theme/main/linux-do-claude.user.css) |
 
-## Inline replies in v1.3.0
+1. 安装对应扩展：[Tampermonkey](https://www.tampermonkey.net/) 或 [Stylus](https://github.com/openstyles/stylus)。
+2. 点击上方安装入口，在扩展中确认安装。
+3. 刷新 LINUX DO，通过论坛原有设置选择浅色、深色或自动模式。
 
-- Click the reply-count control below a post to expand its discussion in place. Nothing is fetched until expansion. Replies remain in the original chronological stream too.
-- Replies to replies expand separately. Indentation stops growing after two levels, with flatter nesting on narrow screens. Light/dark colors and reading fonts follow the existing theme.
-- Requests use Discourse's ordinary `/posts/{postId}/replies.json?after={postNumber}` endpoint. Pages contain up to 20 replies, with an explicit load-more control. The disabled experimental `/n/` APIs are not used.
-- Direct parentage comes from `reply_to_post_number`. Other results from the replies endpoint are labelled as references or related posts, rather than presented as confirmed direct replies.
-- Recent results are cached in memory. Reopening a discussion after one minute refreshes its first page. Navigation between topics discards the cache and cancels pending requests. Native reply-count changes update the toggle, while an open panel remains a snapshot until reopened.
-- Floor numbers and **前往原楼** open the original post. **回复** clicks that post's native reply button when it is already rendered. Otherwise it navigates to the original post, where you can use the site's reply control. Likes are displayed as counts only.
-- Loading failures offer retry, with a cooldown after rate limiting. **使用原生回复查看** restores the original reply-count control for that rendered post. The enhancement requires that native control to exist, and leaves already-open native reply panels alone.
-- Reply bodies allow ordinary text, links, images, quotes, code, tables, and details. Active embeds, scripts, forms, event handlers, and unsafe URLs are removed. Only HTTPS links and images are retained. HTTP, mailto, and other URL schemes should be opened from the original post. Site-specific rich widgets such as polls, interactive oneboxes, video embeds, and plugin actions should be viewed in the original post.
+**只启用一个版本。** 请同时停用原版 KIY 主题或其他重复安装，避免样式叠加。
 
-The current implementation has local browser-fixture coverage. Live LINUX DO validation is still pending because the proxy connection failed during this feature's checks. See [VALIDATION.md](VALIDATION.md).
+<details>
+<summary>安装链接显示源码，或需要更新 / 卸载？</summary>
 
-## Design and scope
+- **Tampermonkey 显示源码：** 新建脚本，用完整文件替换模板并保存。若扩展提示开启脚本执行权限，请按提示操作。
+- **Stylus 显示源码：** 在管理面板中新建样式，选择「从 Mozilla 格式导入」，粘贴完整文件并保存。
+- **更新：** 两个版本均提供 GitHub 更新地址，在现有的 **LD Claude Theme** 条目中检查更新。自动检查频率由扩展设置决定。旧版升级后若出现重复条目，只保留一份启用。
+- **卸载：** 禁用或删除对应样式 / 脚本，然后刷新页面。
 
-- Warm paper `#faf9f5`, dark ink `#141413`, and terracotta actions.
-- Light and dark palettes follow the site's actual `color-scheme`, including manual overrides of the operating-system preference.
-- v1.1.1 supports the Default and Horizon forum themes. Horizon's header icons, welcome heading, navigation states, page surfaces, and theme selector now use the same palette.
-- Topic cards use pale borders, navigation uses warm gray, and announcements use neutral surfaces. Since v1.2.3, unread list titles use the reference's ink color and read titles use warm gray, following Discourse's native read state. Read titles have 6.40:1 contrast in light mode and 7.58:1 in dark mode. Terracotta remains on links, active states, and primary actions.
-- Horizon's welcome-banner divider is removed and announcement emphasis uses warm gray. The welcome heading, topic detail headings, repeated sticky-header titles, and ordinary post/reply text use the reference's ink color, while quoted text uses warm gray.
-- Since v1.2.5, post author IDs and display names also use ink, including staff names. Ordinary user titles and dates remain muted. List-title hover preserves the read/unread color, inline code inherits its surrounding text color, and topic statistics and neutral tags follow the reference's metadata colors. Category colors, decorated user titles, badge icons, reaction states, and list heat indicators remain site-specific. See `VALIDATION.md` for the element-by-element color comparison and remaining intentional differences.
-- Existing forum navigation, topic structure, editor, and category colors remain available.
-- All 13 light/dark palette pairs still match the v1.6.0 reference. The two forums have different HTML and components, so this is not a pixel-identical V2EX layout.
-- Since v1.1.0, Anthropic Sans is used for controls and the topic list, and Anthropic Serif for topic headings, posts, and replies. Normal and italic faces support weights 300-800. Code retains the reference's monospace stack.
-- The official fonts do not provide Chinese glyphs. Since v1.3.1, the Chinese reading chain prefers **Noto Serif CJK SC**, then **Noto Serif SC**, then SimSun for topic headings, posts, and inline replies. The UI chain retains the pinned reference's system UI, PingFang SC, and Microsoft YaHei order. Fonts must already be installed locally. No Chinese font download or system-font change is performed.
-- On the test machine, both the styled V2EX topic and this theme render Chinese prose with Noto Serif SC. Since v1.2.4, font sizes come from the active LINUX DO theme and its text-size setting, including lists, detail headings, posts, replies, tags, and badges. The adaptation keeps its font families, weights, and line-height ratios. No separate character scaling is applied.
-- Latin font URLs were read from the public Claude.ai login page on 2026-11-28. The login-only first-paint subsets are omitted. Proprietary font binaries are not included in the repository or generated files.
-- Six existing KIY component styles are reused: header, buttons, topic list, dialogs, badges, and user cards. Whole-site layout rewrites, hidden controls, and the original JavaScript watcher are omitted.
-- Requires a current browser with CSS nesting, `:has()`, and `light-dark()` support. Use current Chrome, Edge, Firefox, or Safari.
+</details>
 
-## Source and license
+## 在原楼层下，接着读完讨论
 
-`vendor/kiy-components.css` contains the six component sources concatenated with source-path comments from upstream commit `811a879b78fc99cf556c4d03494ad55fb985e857`, with trailing whitespace removed. The GPL-3.0 license is included in `LICENSE`.
+Tampermonkey 版在点击回复数后才加载内容。回复仍保留在论坛原来的时间顺序中，展开区提供局部阅读视图。
 
-`claude.css` maps the reference palette and typography roles onto Discourse. `typography.css` holds the official Latin font URLs and local fallback chains, with Noto Serif preferred for Chinese reading. `inline-replies.mjs` contains the userscript-only interaction, and `inline-replies.css` styles it. `build.mjs` preserves the reference's non-typography tokens, replaces the upstream watcher-dependent dark selectors with selectors for Discourse's native stylesheet media attributes, then emits both installation formats. V2EX page-specific CSS is not included.
+- 回复的回复可以继续展开，窄屏会减少缩进，给正文留出空间。
+- 点击楼层号或「前往原楼」回到上下文。「回复」会调用已呈现原楼的回复按钮，否则先跳转到原楼。点赞只显示数量。
+- 支持普通文字、图片、引用、代码、表格与折叠内容。投票、视频、交互嵌入和其他复杂组件请在原楼查看。
+- 加载失败可以重试，也可通过「使用原生回复查看」切回论坛原有的回复入口。
 
-The original Poppins and Lora files in `vendor/fonts/` are retained as v1.0.0 reference assets under the SIL Open Font License, with their license notices alongside them. They are no longer loaded or embedded in the current build.
+楼中楼已通过本地浏览器模拟测试。此前线上验证因代理连接失败中断，真实站点与登录后场景仍需验证，详见 [验证记录](VALIDATION.md)。
+
+<details>
+<summary>楼中楼的加载与显示规则</summary>
+
+- 每次最多加载 20 条，可手动继续加载。切换主题会清除内存缓存并取消待处理请求。
+- 关闭后重新展开会复用近期结果，超过一分钟后刷新第一页。已展开的讨论为快照，不会实时追加。
+- 只有明确记录回复对象的内容才标为直接回复，其他结果会标注为引用或关联内容。
+- 展开区保留 HTTPS 链接与图片，并过滤脚本、表单及不安全链接。其他协议的链接请从原楼打开。
+- 增强功能依赖论坛原有的回复数入口，缺少入口时不改变该楼层，已经展开的原生回复面板也不会被替换。
+
+</details>
+
+## 字体与兼容性
+
+| 区域 | 字体选择 |
+| --- | --- |
+| 导航、按钮、帖子列表 | Anthropic Sans，中文回退到系统字体、苹方或微软雅黑 |
+| 正文、详情标题、楼中楼 | Anthropic Serif，中文按 `Noto Serif CJK SC → Noto Serif SC → SimSun` 回退 |
+| 代码 | 系统等宽字体 |
+
+中文字体需已安装在本机，主题不会下载或安装它们。推荐安装 **Noto Serif SC（思源宋体）**。字号沿用论坛主题与个人设置，不额外缩放文字。
+
+请使用当前版本的 Chrome、Edge、Firefox 或 Safari。样式依赖现代 CSS 特性，已记录的浏览器验证主要来自 Chromium，手机验证使用窄屏模拟。外观与字体渲染可能因系统及论坛主题而不同。
+
+## 权限与资源
+
+主题仅作用于 `https://linux.do/`。脚本声明的扩展权限只有 `GM_addStyle`，楼中楼在展开时使用现有登录会话读取本站回复，不自动发帖，也不读取账户存储。
+
+西文字体从 Anthropic 官方资源域名 `assets-proxy.anthropic.com` 加载。若请求失败，会回退到本地字体。仓库不包含这些专有字体文件，也不加载远程 CSS。
+
+## 开发与验证
+
+构建与静态检查需要 Node.js 18 或更新版本，无需安装依赖：
 
 ```powershell
 node build.mjs
@@ -67,18 +94,34 @@ node --check linux-do-claude.user.js
 node check.mjs
 ```
 
-Node.js 18 or later is sufficient for building and static checks. No dependency installation is required for those steps. Commit both generated installation files after rebuilding.
+修改源文件后重新构建，并提交 `linux-do-claude.user.css` 与 `linux-do-claude.user.js` 两个安装文件。检查覆盖共享 CSS、配色、字体顺序与资源地址。
 
-For interaction checks, use an installed Playwright with its clock API and Google Chrome:
+| 文件 | 用途 |
+| --- | --- |
+| `claude.css` / `typography.css` | 主题样式与字体 |
+| `inline-replies.mjs` / `inline-replies.css` | 楼中楼交互与样式 |
+| `build.mjs` | 生成两种安装格式 |
+| `check.mjs` / `test-replies.mjs` | 静态检查与浏览器模拟测试 |
+
+<details>
+<summary>运行楼中楼浏览器测试</summary>
+
+需要已安装的 Playwright（含 clock API）与 Google Chrome。Playwright 仅用于测试，不会打包进脚本。
 
 ```powershell
 # Optional when Playwright is installed outside this checkout.
 $env:PLAYWRIGHT_MODULE = 'C:/path/to/node_modules/playwright'
-# Optional captures under the ignored .playwright-mcp directory.
+# Optional local screenshots, ignored by Git.
 $env:REPLIES_SCREENSHOTS = '1'
 node test-replies.mjs
 ```
 
-The browser tests intercept requests and use synthetic posts. They do not contact LINUX DO or exercise a signed-in account. Playwright is only a test dependency and is not bundled into the script.
+测试拦截请求并使用模拟帖子，不连接真实论坛或登录账户。完整证据与限制见 [VALIDATION.md](VALIDATION.md)。
 
-The checks cover the pinned selector structure, unchanged palette tokens, official font URLs, Chinese fallback order, shared CSS payload, and absence of remote CSS imports. See [VALIDATION.md](VALIDATION.md) for browser checks and their limits, and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for attribution.
+</details>
+
+## 致谢与许可
+
+主题复用了 [KIY7086/LINUX-DO-Theme](https://github.com/KIY7086/LINUX-DO-Theme) 的六组组件样式，配色参考 [yuyinws/v2ex-theme](https://github.com/yuyinws/v2ex-theme) v1.6.0，西文字体来自 Claude.ai 的公开资源。两站结构不同，本项目并非 V2EX 布局的像素级复刻。
+
+项目采用 [GPL-3.0](LICENSE)。上游版本、字体许可和资源来源见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。这是非官方社区主题，与 LINUX DO、V2EX 或 Anthropic 无隶属关系。
