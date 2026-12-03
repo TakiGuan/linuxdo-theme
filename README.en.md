@@ -125,3 +125,7 @@ Tests intercept requests and use synthetic posts. They do not contact the live f
 Adapted from six component styles in [KIY7086/LINUX-DO-Theme](https://github.com/KIY7086/LINUX-DO-Theme), with the palette of [yuyinws/v2ex-theme](https://github.com/yuyinws/v2ex-theme) v1.6.0 and Latin fonts served by Claude.ai. The forums have different structures, so this is not a pixel-identical V2EX layout.
 
 Licensed under [GPL-3.0](LICENSE). See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for pinned sources, font licenses, and attribution. This is an unofficial community theme, not affiliated with LINUX DO, V2EX, or Anthropic.
+
+## Special thanks
+
+Thanks to the [linux.do forum](https://linux.do/) for providing an open, active community for technical discussion, and to its members for sharing ideas and feedback.

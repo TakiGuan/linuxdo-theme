@@ -125,3 +125,7 @@ node test-replies.mjs
 主题复用了 [KIY7086/LINUX-DO-Theme](https://github.com/KIY7086/LINUX-DO-Theme) 的六组组件样式，配色参考 [yuyinws/v2ex-theme](https://github.com/yuyinws/v2ex-theme) v1.6.0，西文字体来自 Claude.ai 的公开资源。两站结构不同，本项目并非 V2EX 布局的像素级复刻。
 
 项目采用 [GPL-3.0](LICENSE)。上游版本、字体许可和资源来源见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。这是非官方社区主题，与 LINUX DO、V2EX 或 Anthropic 无隶属关系。
+
+## 特别致谢
+
+感谢 [linux.do 论坛](https://linux.do/) 提供开放、活跃的技术交流社区，也感谢社区成员持续分享经验与反馈。
