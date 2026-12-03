@@ -40,8 +40,7 @@ assert.deepEqual(urls, fonts.map(name => `https://assets-proxy.anthropic.com/cla
 assert(!/V2EX Poppins|V2EX Lora/.test(css), 'Keep official Claude Latin fonts');
 assert(css.includes('--vc-ui: "anthropic-sans"'));
 assert(css.includes('--vc-reading: "anthropic-serif"'));
-for (const [role, original, latin] of [['ui', 'Poppins', 'sans'], ['reading', 'Lora', 'serif']]) {
-  const stack = tokens.find(token => token.trimStart().startsWith(`--vc-${role}:`)).trim();
-  assert(css.includes(stack.replace(`V2EX ${original}`, `anthropic-${latin}`)), 'Preserve the pinned V2EX fallback order after the official Latin face');
-}
-console.log('PASS: shared CSS, 13 unchanged palette pairs, official Latin fonts and exact V2EX fallback chains, no embedded proprietary fonts.');
+const uiStack = tokens.find(token => token.trimStart().startsWith('--vc-ui:')).trim();
+assert(css.includes(uiStack.replace('V2EX Poppins', 'anthropic-sans')), 'Preserve the pinned V2EX UI fallback order');
+assert(css.includes('--vc-reading: "anthropic-serif", Georgia, "Noto Serif CJK SC", "Noto Serif SC", SimSun, serif;'), 'Prefer local Noto Serif before SimSun for Chinese reading');
+console.log('PASS: shared CSS, 13 unchanged palette pairs, official Latin fonts, pinned UI fallbacks and Noto Serif reading priority, no embedded proprietary fonts.');

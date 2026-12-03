@@ -10,7 +10,7 @@
 @font-face { font-family: anthropic-serif; src: url("https://assets-proxy.anthropic.com/claude-ai/v2/assets/v1/cc410af59-Dcb-9NUS.woff2") format("woff2"); font-weight: 300 800; font-style: italic; font-display: swap; font-feature-settings: "dlig" 0; }
 
 :root:root {
-  /* Match the pinned V2EX Chinese fallbacks while retaining Claude's Latin faces. */
+  /* Prefer Noto Serif for Chinese reading while retaining Claude's Latin faces. */
   --vc-ui: "anthropic-sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --vc-reading: "anthropic-serif", Georgia, "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", SimSun, serif;
+  --vc-reading: "anthropic-serif", Georgia, "Noto Serif CJK SC", "Noto Serif SC", SimSun, serif;
 }

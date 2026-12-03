@@ -43,7 +43,7 @@ for (const match of css.matchAll(/url\("(https?:[^"]+)"\)/g)) {
 const usercss = `/* ==UserStyle==
 @name         LD Claude Theme
 @namespace    local.linux-do-claude-paper
-@version      1.3.0
+@version      1.3.1
 @description  Warm paper and terracotta theme, adapted from KIY7086/LINUX-DO-Theme.
 @author       Local adaptation, component styles by KIY7086
 @license      GPL-3.0
@@ -59,7 +59,7 @@ ${css}
 const userscript = `// ==UserScript==
 // @name         LD Claude Theme
 // @namespace    local.linux-do-claude-paper
-// @version      1.3.0
+// @version      1.3.1
 // @description  Warm paper theme with on-demand inline reply discussions for LINUX DO.
 // @author       Local adaptation, component styles by KIY7086
 // @license      GPL-3.0
@@ -83,4 +83,4 @@ GM_addStyle(${JSON.stringify(css)});
 `;
 writeFileSync(file('linux-do-claude.user.css'), usercss);
 writeFileSync(file('linux-do-claude.user.js'), userscript);
-console.log('Built Stylus and Tampermonkey editions with Claude Latin fonts and V2EX fallbacks.');
+console.log('Built Stylus and Tampermonkey editions with Claude Latin fonts and local Chinese fallbacks.');

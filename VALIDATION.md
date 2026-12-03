@@ -2,6 +2,12 @@
 
 Theme checks before v1.3.0 used the public, signed-out LINUX DO site through the existing local proxy on 2026-11-28. The inline-reply feature has separate local-fixture evidence below. No account settings, posts, or replies were changed. Browser controls were exercised only in temporary test contexts.
 
+## v1.3.1 Chinese reading font priority
+
+- Topic detail headings, post bodies, and inline reply bodies share the reading stack, which now prefers Noto Serif CJK SC, then Noto Serif SC, then SimSun for Chinese glyphs. Songti SC has been removed from that stack.
+- Rebuilt both installation formats. Build, generated-script syntax, shared CSS/palette/font checks, and whitespace checks pass.
+- Browser rendering and extension-driven updates were not rechecked for this version. Actual glyph selection depends on locally installed fonts.
+
 ## v1.3.0 on-demand inline replies
 
 - Added a userscript-only discussion panel below each eligible post's toolbar. Original posts stay in chronological order. The Stylus edition remains theme-only, with matching shared CSS.
@@ -142,7 +148,7 @@ Decorated user titles can use a gradient background with transparent text fill e
 - Signed-in composer, private messages, notifications, moderation, and other account-only screens were not exercised.
 - Mobile checks used Chromium viewport emulation, not physical mobile devices.
 - Category colors, site logos, avatars, images, and semantic warning/error colors retain their original meaning. Palette definitions match the reference, while typography and component mappings include the intentional changes recorded above. Discourse and V2EX layouts differ.
-- Chinese glyph rendering still depends on locally installed fonts. Matching the reference fallback order cannot guarantee identical pixels across operating systems.
+- Chinese glyph rendering still depends on locally installed fonts. The fallback order cannot guarantee identical pixels across operating systems.
 - The published edition includes GitHub update URLs. Extension-driven installation and update checks have not been exercised.
 
 ## Reference hashes
