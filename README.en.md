@@ -2,7 +2,7 @@
 
 **A little more paper. A little more room to read.**
 
-Warm paper, dark ink, and terracotta accents bring a Claude-inspired reading experience to [LINUX DO](https://linux.do/). Includes light and dark modes, local Noto Serif for Chinese prose, and optional inline reply discussions.
+Warm paper, dark ink, and terracotta accents bring a Claude-inspired reading experience to [LINUX DO](https://linux.do/). Includes light and dark modes, local Noto Serif for Chinese prose, and in the Tampermonkey edition, on-demand inline reply discussions and local-only title/flair overrides.
 
 [简体中文](README.md) · **English**
 
@@ -17,6 +17,7 @@ Warm paper, dark ink, and terracotta accents bring a Claude-inspired reading exp
 - **Warm by day, quiet after dark.** Paper and ink palettes follow the forum's Light, Dark, or Auto setting.
 - **Typography with character.** Chinese prose, topic detail headings, and inline replies prefer local Noto Serif. Latin text uses Anthropic Serif, with Anthropic Sans for controls and topic lists.
 - **Keep the conversation close.** The Tampermonkey edition expands replies below a post, with nested discussions, load more, and links back to the original floor.
+- **Local title and flair overrides.** The Tampermonkey edition adds an isolated section in your account preferences page to display titles such as `种子用户` or `premium` (with the site's native holographic effect) and custom flair icons locally, without submitting anything to the forum.
 - **A familiar forum.** Navigation, chronological posts, the editor, and native text sizes stay available. Category colors and meaningful states remain distinct. Supports Default and Horizon theme layouts.
 
 ## Choose your edition
@@ -25,7 +26,8 @@ Warm paper, dark ink, and terracotta accents bring a Claude-inspired reading exp
 | --- | --- | --- |
 | Light / dark theme and fonts | Included | Included |
 | On-demand inline replies | Included | Not included |
-| Best for | Theme and inline discussions | Appearance only |
+| Local title and flair overrides | Included | Not included |
+| Best for | Theme, inline replies, and local title/flair | Appearance only |
 | Install | [Get the script](https://raw.githubusercontent.com/TakiGuan/linuxdo-theme/main/linux-do-claude.user.js) | [Get the style](https://raw.githubusercontent.com/TakiGuan/linuxdo-theme/main/linux-do-claude.user.css) |
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) or [Stylus](https://github.com/openstyles/stylus).
@@ -80,7 +82,7 @@ Use a current Chrome, Edge, Firefox, or Safari. The stylesheet requires modern C
 
 ## Permissions and resources
 
-The theme applies only to `https://linux.do/`. The script's only declared extension grant is `GM_addStyle`. Expanding replies reads the forum through your existing session, without automatic posting or account-storage reads.
+The theme applies only to `https://linux.do/`. The script's only declared extension grant is `GM_addStyle`. Expanding replies reads the forum through your existing session without automatic posting. Local title and flair overrides are stored only in browser `localStorage`, never submitted to the forum, and custom flair image URLs require `https://`.
 
 Latin fonts load from Anthropic's `assets-proxy.anthropic.com`. Local fallbacks keep text visible if those requests fail. No proprietary font binaries or remote CSS are bundled or imported.
 
@@ -92,6 +94,7 @@ Building and static checks require Node.js 18 or later, with no dependency insta
 node build.mjs
 node --check linux-do-claude.user.js
 node check.mjs
+node test-identity.mjs
 ```
 
 Rebuild after source changes and commit both `linux-do-claude.user.css` and `linux-do-claude.user.js`. Checks cover shared CSS, palette values, font order, and resource URLs.
@@ -100,8 +103,9 @@ Rebuild after source changes and commit both `linux-do-claude.user.css` and `lin
 | --- | --- |
 | `claude.css` / `typography.css` | Theme styles and fonts |
 | `inline-replies.mjs` / `inline-replies.css` | Inline reply behavior and styles |
+| `local-identity.mjs` / `local-identity.css` | Local-only title and flair controls and overrides |
 | `build.mjs` | Both installation formats |
-| `check.mjs` / `test-replies.mjs` | Static checks and browser fixtures |
+| `check.mjs` / `test-identity.mjs` / `test-replies.mjs` | Static checks, local identity tests, and browser fixtures |
 
 <details>
 <summary>Run the inline reply browser tests</summary>

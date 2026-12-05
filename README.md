@@ -2,7 +2,7 @@
 
 **让 LINUX DO，多一点纸上的阅读感。**
 
-暖纸色、墨色文字与陶土色点缀，为 [LINUX DO](https://linux.do/) 带来 Claude 风格的阅读体验。支持浅色与深色模式，中文正文优先使用思源宋体，还可按需展开楼中楼讨论。
+暖纸色、墨色文字与陶土色点缀，为 [LINUX DO](https://linux.do/) 带来 Claude 风格的阅读体验。支持浅色与深色模式，中文正文优先使用思源宋体，Tampermonkey 版另支持按需展开楼中楼与本地头衔 / 资质显示。
 
 **简体中文** · [English](README.en.md)
 
@@ -17,6 +17,7 @@
 - **白天温润，夜晚沉静。** 暖纸色与深墨色两套配色，跟随论坛的浅色、深色或自动设置。
 - **中文有宋体的韵味。** 正文、主题详情标题与楼中楼优先使用思源宋体，西文搭配 Anthropic Serif。界面使用 Anthropic Sans 与系统中文字体。
 - **讨论就在原楼层下面。** Tampermonkey 版点击回复数即可展开讨论，支持嵌套回复与继续加载，随时回到原楼。
+- **本地自定义头衔与资质。** Tampermonkey 版在个人账号设置页提供独立小区块，可在本机显示「种子用户」「premium」等头衔（自动触发站内全息渐变特效）与自定义资质图标，不提交服务器。
 - **保留熟悉的论坛。** 沿用原有导航、帖子顺序、编辑器和字号设置，保留分类色与有意义的状态色。支持 Default 与 Horizon 主题布局。
 
 ## 选择安装方式
@@ -25,7 +26,8 @@
 | --- | --- | --- |
 | 浅色 / 深色主题与字体 | 支持 | 支持 |
 | 按需展开楼中楼 | 支持 | 不包含 |
-| 适合 | 想要主题和楼中楼体验 | 只想调整外观 |
+| 本地头衔与资质 | 支持 | 不包含 |
+| 适合 | 想要主题、楼中楼与本地头衔 | 只想调整外观 |
 | 安装入口 | [安装脚本](https://raw.githubusercontent.com/TakiGuan/linuxdo-theme/main/linux-do-claude.user.js) | [安装样式](https://raw.githubusercontent.com/TakiGuan/linuxdo-theme/main/linux-do-claude.user.css) |
 
 1. 安装对应扩展：[Tampermonkey](https://www.tampermonkey.net/) 或 [Stylus](https://github.com/openstyles/stylus)。
@@ -80,7 +82,7 @@ Tampermonkey 版在点击回复数后才加载内容。回复仍保留在论坛�
 
 ## 权限与资源
 
-主题仅作用于 `https://linux.do/`。脚本声明的扩展权限只有 `GM_addStyle`，楼中楼在展开时使用现有登录会话读取本站回复，不自动发帖，也不读取账户存储。
+主题仅作用于 `https://linux.do/`。脚本声明的扩展权限只有 `GM_addStyle`。楼中楼在展开时使用现有登录会话读取本站回复，不自动发帖。本地头衔与资质设置仅保存在本机 `localStorage`，不会提交到论坛服务器，自定义资质图片地址仅允许 `https://`。
 
 西文字体从 Anthropic 官方资源域名 `assets-proxy.anthropic.com` 加载。若请求失败，会回退到本地字体。仓库不包含这些专有字体文件，也不加载远程 CSS。
 
@@ -92,6 +94,7 @@ Tampermonkey 版在点击回复数后才加载内容。回复仍保留在论坛�
 node build.mjs
 node --check linux-do-claude.user.js
 node check.mjs
+node test-identity.mjs
 ```
 
 修改源文件后重新构建，并提交 `linux-do-claude.user.css` 与 `linux-do-claude.user.js` 两个安装文件。检查覆盖共享 CSS、配色、字体顺序与资源地址。
@@ -100,8 +103,9 @@ node check.mjs
 | --- | --- |
 | `claude.css` / `typography.css` | 主题样式与字体 |
 | `inline-replies.mjs` / `inline-replies.css` | 楼中楼交互与样式 |
+| `local-identity.mjs` / `local-identity.css` | 本地头衔与资质设置及展示 |
 | `build.mjs` | 生成两种安装格式 |
-| `check.mjs` / `test-replies.mjs` | 静态检查与浏览器模拟测试 |
+| `check.mjs` / `test-identity.mjs` / `test-replies.mjs` | 静态检查、本地头衔测试与浏览器模拟测试 |
 
 <details>
 <summary>运行楼中楼浏览器测试</summary>
